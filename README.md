@@ -11,6 +11,12 @@ intermediate; a job that ends in a nice paragraph has failed at its purpose.
 
 ---
 
+## See it in action
+
+[![Approve, watch progress, open the results](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/14-ai-approve-progress-results.webp)](https://github.com/elcreator/videoassets/blob/main/aIMage/14-ai-approve-progress-results.mp4)
+
+More: [all 24 demo clips](https://github.com/elcreator/videoassets/blob/main/aIMage/README.md)
+
 ## What it does
 
 - **"Upscale everything in `products/`"** — lists what you may actually see, queues one step
@@ -25,6 +31,10 @@ intermediate; a job that ends in a nice paragraph has failed at its purpose.
 Before you commit, the model picker shows **what it will cost and how long it will take**, with
 the provenance of both: a fixed tariff reads differently from a median of past runs, and a
 seeded latency prior is labelled an estimate rather than dressed up as a measurement.
+
+[![Model picker with cost and time estimates](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/12-ai-model-picker-estimate.webp)](https://github.com/elcreator/videoassets/blob/main/aIMage/12-ai-model-picker-estimate.mp4)
+
+[![Edit existing images: before and after](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/15-ai-edit-before-after.webp)](https://github.com/elcreator/videoassets/blob/main/aIMage/15-ai-edit-before-after.mp4)
 
 ## Image editor (no key needed)
 
@@ -50,6 +60,12 @@ Painterro is vendored as a build in `public/painterro/` with its MIT licence and
 commit it was built from (`VERSION`). Rebuild it with `ci/build-painterro.sh` (Docker, `node:16`
 because Painterro's toolchain predates current Node; `PAINTERRO_REF=v1.2.93` for another tag).
 The page loads it from the module's own route on first use - there is still no publish step.
+
+[![Open the module](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/01-open-module.webp)](https://github.com/elcreator/videoassets/blob/main/aIMage/01-open-module.mp4)
+
+[![Editor: crop, rotate, save a copy](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/05-editor-open-from-site-crop-rotate-save.webp)](https://github.com/elcreator/videoassets/blob/main/aIMage/05-editor-open-from-site-crop-rotate-save.mp4)
+
+[![Editor: shapes, arrows, brush, text, undo](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/06-editor-draw-shapes-text-undo.webp)](https://github.com/elcreator/videoassets/blob/main/aIMage/06-editor-draw-shapes-text-undo.mp4)
 
 ## Requirements
 
@@ -149,6 +165,8 @@ lives in your environment). Three things can happen to it, and none needs a manu
   cannot be read, and the page says so with the Connect button right there. Connecting again
   replaces the old key - no key is ever shown, copied or needed in advance.
 
+[![The key panel](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/02-key-panel.webp)](https://github.com/elcreator/videoassets/blob/main/aIMage/02-key-panel.mp4)
+
 ## Permissions
 
 Two separate questions, and neither substitutes for the other:
@@ -197,6 +215,10 @@ It is deliberately *not* the manager's KCFinder browser. KCFinder is rooted at `
 alone and ignores `filemanager_path`, so it shows a manager confined to `assets/clients/456` the
 whole `assets/` tree — everyone's files. Reusing it here would undo the confinement this package
 exists to respect.
+
+[![The scoped file browser](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/03-file-browser.webp)](https://github.com/elcreator/videoassets/blob/main/aIMage/03-file-browser.mp4)
+
+[![Pick a results folder](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/04-results-folder-picker.webp)](https://github.com/elcreator/videoassets/blob/main/aIMage/04-results-folder-picker.mp4)
 
 A destination folder need not exist. "Put them in `123/45`" means a folder `45` inside a folder
 `123`, both created under the base when the first result is written — the same for edits,
@@ -261,6 +283,26 @@ misunderstood:
   `site_url` (https, or http on localhost).
 - **Translations are machine-produced.** Every language Evolution CMS core carries is
   present — but none has been reviewed by a native speaker.
+
+## Demo clips
+
+More clips, as links:
+
+- [Editor: pixelate, fill, resize](https://github.com/elcreator/videoassets/blob/main/aIMage/07-editor-blur-fill-resize.mp4)
+- [Upload a file from your computer](https://github.com/elcreator/videoassets/blob/main/aIMage/08-editor-upload-from-computer.mp4)
+- [A blank canvas](https://github.com/elcreator/videoassets/blob/main/aIMage/09-editor-blank-canvas.mp4)
+- [Full screen on and off](https://github.com/elcreator/videoassets/blob/main/aIMage/10-editor-fullscreen-toggle.mp4)
+- [Edit from the file preview](https://github.com/elcreator/videoassets/blob/main/aIMage/11-edit-from-file-preview.mp4)
+- [A question, then a priced plan](https://github.com/elcreator/videoassets/blob/main/aIMage/13-ai-question-and-plan.mp4)
+- [Upscale with an asynchronous provider](https://github.com/elcreator/videoassets/blob/main/aIMage/16-ai-upscale-polling.mp4)
+- [Alt text, colours and focal point](https://github.com/elcreator/videoassets/blob/main/aIMage/17-ai-alt-text-analysis.mp4)
+- [Cancel a running task](https://github.com/elcreator/videoassets/blob/main/aIMage/18-ai-cancel-job.mp4)
+- [Without sGallery, no gallery tools](https://github.com/elcreator/videoassets/blob/main/aIMage/19-ai-gallery-tools-need-sgallery.mp4)
+- [Real gateway: generate an image for a gallery](https://github.com/elcreator/videoassets/blob/main/aIMage/20-real-generate-plan-and-approve.mp4)
+- [Real gateway: result added to the gallery](https://github.com/elcreator/videoassets/blob/main/aIMage/21-real-generate-result-in-gallery.mp4)
+- [Real gateway: alt text for a whole gallery](https://github.com/elcreator/videoassets/blob/main/aIMage/22-real-sgallery-alt-text.mp4)
+- [Result in sGallery's Gallery tab](https://github.com/elcreator/videoassets/blob/main/aIMage/23-sgallery-tab-shows-results.mp4)
+- [Variations of existing images](https://github.com/elcreator/videoassets/blob/main/aIMage/24-ai-variations.mp4)
 
 ## Licence
 
