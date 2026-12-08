@@ -63,8 +63,8 @@ Then open **AIMage** in the manager's Modules menu.
 1. Make sure the scheduler runs ([Requirements](#requirements)), then open **AIMage** in the Modules menu.
 2. Pick **AI workbench** and press **Connect with ai.artur.work** on the key panel, or paste a key
    ([Keys](docs/keys.md)).
-3. Describe the work, check the cost and time in the model picker, approve the plan, and open the
-   results when the job is done.
+3. Describe the work and check the cost and time in the model picker. A plan above
+   `limits.approval_threshold_eur` waits for your approval; open the results when the job is done.
 
 ## Documentation
 
