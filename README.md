@@ -72,7 +72,7 @@ Then open **AIMage** in the manager's Modules menu.
 - [Keys](docs/keys.md) - Connect with ai.artur.work, key tiers, encryption and the secret
 - [Permissions and where results are written](docs/permissions.md) - file groups, confinement, the write root
 - [Configuration](docs/configuration.md) - config keys, voice, privacy, retries and provenance
-- [AI agents (MCP)](docs/mcp.md) - `aimage.*` tools on eMCP, the agent skill, delivery to aMount
+- [AI agents (MCP)](docs/mcp.md) - `aimage.*` tools on eMCP, the agent skill, delivery to [aMount](https://github.com/elcreator/aMount)
 - [Design notes](docs/architecture.md) - the three things most likely to be misunderstood
 - [Videos](docs/videos.md) - every demo clip
 
