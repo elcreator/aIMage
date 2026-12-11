@@ -4,6 +4,14 @@ The module opens on a choice: **AI workbench** or **Image editor**. The editor i
 [Painterro](https://github.com/devforth/painterro) and needs no API key and spends nothing: crop,
 rotate, resize, draw, shapes and arrows, text, blur/pixelate, fill, erase, undo/redo and zoom.
 
+## See it in action
+
+[![Editor: crop, rotate, save a copy](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/05-editor-open-from-site-crop-rotate-save.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/05-editor-open-from-site-crop-rotate-save.mp4)
+
+[![Editor: shapes, arrows, brush, text, undo](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/06-editor-draw-shapes-text-undo.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/06-editor-draw-shapes-text-undo.mp4)
+
+[![Editor: pixelate, fill, resize](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/07-editor-blur-fill-resize.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/07-editor-blur-fill-resize.mp4)
+
 - Open an image from the site (the same scoped browser as the workbench), a file from your
   computer, or a blank canvas. Every image in the file preview and every before/after image of a
   job also has an **Edit image** button.
