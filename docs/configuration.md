@@ -3,6 +3,10 @@
 `config/aIMage.php`, overridable from `core/custom/config/cms/settings.php`. The values worth
 knowing:
 
+## See it in action
+
+[![Pick a results folder](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/04-results-folder-picker.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/04-results-folder-picker.mp4)
+
 | Key | Default | Meaning |
 |---|---|---|
 | `limits.slice_seconds` | `45` | How much of each worker minute a batch may own |

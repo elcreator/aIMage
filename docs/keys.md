@@ -6,6 +6,10 @@ hands it back server-to-server (OAuth2 code + PKCE) - nothing is copied or paste
 never passes through the browser. An administrator can connect the site-wide key the same way.
 Pasting a key by hand still works.
 
+## See it in action
+
+[![The key panel](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/02-key-panel.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/02-key-panel.mp4)
+
 Three tiers, in order:
 
 1. **The manager's own key** — set on the page, stored encrypted in `user_settings`.
