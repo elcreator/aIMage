@@ -108,15 +108,37 @@ class aIMageServiceProvider extends ServiceProvider
     protected function registerManagerModule(): void
     {
         $managerPath = defined('EVO_MANAGER_PATH') ? EVO_MANAGER_PATH : EVO_BASE_PATH . 'manager/';
-        $icon = is_file($managerPath . 'media/style/common/icons/manager-icons.css')
+        $icon = $this->tablerIcon('photo-ai') ?? (is_file($managerPath . 'media/style/common/icons/manager-icons.css')
             ? 'evo-icon evo-icon-file-type-jpg'
-            : 'fa fa-file-image-o';
+            : 'fa fa-file-image-o');
 
         $this->app->registerRoutingModule(
             self::MODULE_NAME,
             __DIR__ . '/Http/routes.php',
             $icon
         );
+    }
+
+    /**
+     * `tabler-<name>` when the installed blade-tabler-icons has that SVG, else null: the menu
+     * renders it through `svg()`, which throws on a name the installed set does not have.
+     */
+    protected function tablerIcon(string $name): ?string
+    {
+        $dir = $this->tablerSvgDir();
+
+        return $dir !== null && function_exists('svg') && is_file($dir . '/' . $name . '.svg') ? 'tabler-' . $name : null;
+    }
+
+    protected function tablerSvgDir(): ?string
+    {
+        $package = 'secondnetwork/blade-tabler-icons';
+        if (!class_exists(\Composer\InstalledVersions::class) || !\Composer\InstalledVersions::isInstalled($package)) {
+            return null;
+        }
+        $path = \Composer\InstalledVersions::getInstallPath($package);
+
+        return $path === null ? null : $path . '/resources/svg';
     }
 
     /**
