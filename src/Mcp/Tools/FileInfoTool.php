@@ -8,8 +8,10 @@ use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Attributes\Name;
+use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('aimage.file_info')]
+#[IsReadOnly]
 #[Description('Details (size, dimensions, public URL) of one image the acting manager may see.')]
 class FileInfoTool extends WorkbenchTool
 {

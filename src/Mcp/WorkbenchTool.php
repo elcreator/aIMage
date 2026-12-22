@@ -6,6 +6,7 @@ use Elcreator\aIMage\Services\Actor;
 use Elcreator\aIMage\Services\Catalog;
 use Elcreator\aIMage\Services\Jobs;
 use Elcreator\aIMage\Services\WorkbenchException;
+use EvolutionCMS\eMCP\Contracts\RequiresPermission;
 use Illuminate\Validation\ValidationException;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
@@ -17,10 +18,16 @@ use Laravel\Mcp\Server\Tool;
  *
  * eMCP runs an API request *as* the token owner, so Actor::current() here is the
  * same manager the page would have - same permission, key, file scope and job
- * ownership - and a tool is one service call plus the argument mapping.
+ * ownership - and a tool is one service call plus the argument mapping. eMCP hides
+ * the tools from managers without that permission.
  */
-abstract class WorkbenchTool extends Tool
+abstract class WorkbenchTool extends Tool implements RequiresPermission
 {
+    public static function permission(): string|array
+    {
+        return Actor::PERMISSION;
+    }
+
     /**
      * @throws WorkbenchException
      */

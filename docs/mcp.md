@@ -4,6 +4,7 @@ With [evolution-cms/emcp](https://github.com/evolution-cms/evo-mcp) installed, t
 offered to agents such as Claude Code or Codex as `aimage.*` tools on eMCP's `content` server —
 no extra setup. The agent acts as the manager whose eMCP token it holds: same `aimage` permission,
 same key, same file scope, same job ownership; every tool is a proxy to the page's own endpoints.
+A manager without that permission does not see the tools.
 
 | Tool | What it does |
 |---|---|

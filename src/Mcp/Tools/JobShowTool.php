@@ -8,8 +8,10 @@ use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Attributes\Name;
+use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('aimage.job.show')]
+#[IsReadOnly]
 #[Description('Full state of one job: status, planner conversation (questions to answer), planned steps, estimate, results with paths and URLs.')]
 class JobShowTool extends WorkbenchTool
 {
