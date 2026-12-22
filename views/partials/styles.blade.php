@@ -44,6 +44,8 @@
         padding: 0.7rem 0.9rem; border-radius: 6px; margin-bottom: 1rem;
         display: flex; flex-direction: column; gap: 0.15rem;
     }
+    /* The column stretches its items: a button keeps the width of its text. */
+    .ai-alert > .ai-btn { align-self: flex-start; margin-top: 0.35rem; }
     .ai-alert-warn { background: var(--ai-warn-soft); border-left: 3px solid var(--ai-warn); color: var(--ai-warn); }
 
     .ai-panel {
