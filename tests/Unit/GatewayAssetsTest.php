@@ -205,3 +205,12 @@ test('connect trades the code for a key, and reports a refused code', function (
         expect($e->errorCode)->toBe('invalid_grant')->and($e->getMessage())->toBe('The code has expired.');
     }
 });
+
+it('returns from the gateway into the manager, not to the bare module page', function () {
+    expect(Connect::framedUrl('https://example.test/manager/modules/e887?connected=1&message=Key%20saved', 'https://example.test/manager/'))
+        ->toBe('https://example.test/manager/#modules/e887?connected=1&message=Key%20saved')
+        ->and(Connect::framedUrl('https://example.test/sub/admin/modules/x', '/sub/admin/'))->toBe('/sub/admin/#modules/x')
+        ->and(Connect::framedUrl('https://example.test/managerx/modules/x', 'https://example.test/manager/'))
+        ->toBe('https://example.test/managerx/modules/x')
+        ->and(Connect::framedUrl('https://example.test/manager/modules/x', ''))->toBe('https://example.test/manager/modules/x');
+});

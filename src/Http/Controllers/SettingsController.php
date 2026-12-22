@@ -91,6 +91,8 @@ class SettingsController extends Controller
 
     private function backToPage(string $flag, string $message): RedirectResponse
     {
-        return new RedirectResponse(route('aimage.index') . '?' . http_build_query([$flag => 1, 'message' => $message]));
+        $page = route('aimage.index') . '?' . http_build_query([$flag => 1, 'message' => $message], '', '&', PHP_QUERY_RFC3986);
+
+        return new RedirectResponse(Connect::framedUrl($page, defined('EVO_MANAGER_URL') ? (string) EVO_MANAGER_URL : ''));
     }
 }

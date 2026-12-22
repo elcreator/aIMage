@@ -74,6 +74,23 @@ final class Connect
     }
 
     /**
+     * A manager page as the manager's deep link (`/manager/#modules/<id>?...`): the module's own URL
+     * renders without the manager around it. A URL outside the manager is returned unchanged.
+     */
+    public static function framedUrl(string $pageUrl, string $managerUrl): string
+    {
+        $base = rtrim((string) parse_url($managerUrl, PHP_URL_PATH), '/') . '/';
+        $parts = parse_url($pageUrl);
+        $path = is_array($parts) ? (string) ($parts['path'] ?? '') : '';
+        if ($managerUrl === '' || !str_starts_with($path, $base) || $path === $base) {
+            return $pageUrl;
+        }
+
+        return rtrim($managerUrl, '/') . '/#' . substr($path, strlen($base))
+            . (isset($parts['query']) ? '?' . $parts['query'] : '');
+    }
+
+    /**
      * Trade the code for a key.
      *
      * @return array{access_token:string, token_type:string, key:array}
