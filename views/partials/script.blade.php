@@ -19,6 +19,10 @@
 
     var state = {
         catalog: null,
+        account: null,
+        accountRequest: 0,
+        catalogRequest: 0,
+        keyPanelOpen: false,
         jobUuid: null,
         pollTimer: null,
         pollDelay: 2000,
@@ -252,7 +256,10 @@
     }
 
     function loadCatalog() {
+        var request = ++state.catalogRequest;
         return api('GET', '/models').then(function (res) {
+            // The list belongs to the key it was asked with.
+            if (request !== state.catalogRequest) { return; }
             if (!res.ok) {
                 say($('ai-compose-msg'), res.message, 'error');
                 return;
@@ -269,7 +276,8 @@
             fillSelect($('ai-image-model'), res.groups.image || [], CFG.defaults.image_model);
             fillSelect($('ai-text-model'), res.groups.text || [], CFG.defaults.text_model);
             renderControls();
-            refreshEstimates();
+            // Loaded again after a key change: the open task keeps its own choices.
+            if (state.job) { applyJobSettings(state.job); } else { refreshEstimates(); }
         });
     }
 
@@ -278,6 +286,7 @@
             if (!res.ok) { return; }
             $('ai-folder').value = CFG.defaults.output_folder || res.output_folder;
             state.filesFolder = res.folder;
+            if (state.job) { applyJobSettings(state.job); }
         });
     }
 
@@ -642,8 +651,25 @@
         CFG.key = key || CFG.key;
         var configured = CFG.key && CFG.key.configured;
 
-        $('ai-key-panel').hidden = !!configured;
+        // Without a key the panel is the page; with one it opens on request.
+        var open = !configured || state.keyPanelOpen;
+        $('ai-key-panel').hidden = !open;
         $('ai-body').hidden = !configured;
+        $('ai-key-title').textContent = configured ? L.key_panel_title : L.key_needed_title;
+        $('ai-key-intro').hidden = !!configured;
+        $('ai-key-editor').hidden = !!configured;
+        $('ai-key-close').hidden = !configured;
+        $('ai-key-manage').hidden = !configured;
+        $('ai-key-manage').setAttribute('aria-expanded', open ? 'true' : 'false');
+
+        var unreadable = CFG.key.unreadable || {};
+        $('ai-key-unreadable').hidden = !(unreadable.own || unreadable.site);
+        $('ai-key-own-masked').textContent = CFG.key.own_key_masked || '';
+        $('ai-key-clear').hidden = !CFG.key.own_key_removable;
+        if ($('ai-key-site-clear')) {
+            $('ai-key-site-masked').textContent = CFG.key.site_key_masked || '';
+            $('ai-key-site-clear').hidden = !CFG.key.site_key_removable;
+        }
 
         var label = '';
         if (configured) {
@@ -651,6 +677,43 @@
             if (CFG.key.own_key_masked) { label += ' ' + CFG.key.own_key_masked; }
         }
         $('ai-key-state').textContent = label;
+    }
+
+    function keyIdentity(key) {
+        return key ? [key.source, key.identity, key.own_key_masked, key.site_key_masked].join('|') : '';
+    }
+
+    function openKeyPanel(open) {
+        state.keyPanelOpen = open;
+        if (open) { setMode('ai', false); say($('ai-key-msg'), ''); }
+        renderKeyState();
+        if (open) { $('ai-key-panel').scrollIntoView({ block: 'nearest' }); }
+    }
+
+    /** Can this manager replace the key that is in use, or only add their own? */
+    function siteKeyIsMine() {
+        return CFG.key.source === 'site' && CFG.canManageSiteKey && !CFG.key.site_key_from_config;
+    }
+
+    /**
+     * Reconnect the scope that failed. The gateway keeps one key per account and
+     * site, so connecting the other scope would revoke this one's replacement.
+     */
+    function reconnectUrl() {
+        return siteKeyIsMine() ? CFG.connectUrls.site : CFG.connectUrls.user;
+    }
+
+    /** `detail` is the gateway's own explanation, e.g. an address the key may not be used from. */
+    function renderKeyRejected(detail) {
+        var own = CFG.key.source === 'user';
+        $('ai-key-alert').hidden = !detail;
+        if (!detail) { return; }
+        $('ai-key-alert-text').textContent = own ? L.key_rejected_own
+            : siteKeyIsMine() ? L.key_rejected_site
+            : CFG.key.site_key_from_config ? L.key_rejected_config : L.key_rejected_ask;
+        $('ai-key-alert-detail').textContent = detail;
+        $('ai-key-reconnect').href = reconnectUrl();
+        $('ai-key-reconnect').textContent = own || siteKeyIsMine() ? L.key_reconnect : L.connect_button;
     }
 
     // ------------------------------------------------------------------
@@ -682,6 +745,8 @@
         if (!reason && acc && acc.cap_eur !== null && acc.spent_eur !== null && acc.spent_eur >= acc.cap_eur) {
             reason = L.cap_reached;
         }
+        $('ai-models-limited').hidden = !(acc && acc.models_limited);
+        $('ai-models-connect').href = reconnectUrl();
         alertBox.hidden = !reason;
         $('ai-balance-alert-text').textContent = reason;
         var link = $('ai-topup');
@@ -690,8 +755,20 @@
     }
 
     function loadAccount() {
+        // The key may be saved or removed while an answer about the old one is on its way.
+        var request = ++state.accountRequest;
         return api('GET', '/account').then(function (res) {
+            if (request !== state.accountRequest) { return; }
             if (res && res.ok) {
+                // Changed in another tab: the scope to reconnect and the model list change with it.
+                var changed = keyIdentity(res.key) !== keyIdentity(CFG.key);
+                var first = !(CFG.key && CFG.key.configured) && res.key.configured;
+                renderKeyState(res.key);
+                // Neither an account nor a refusal: the gateway did not answer, so a known refusal stands.
+                if (changed || res.account || res.key_rejected) { renderKeyRejected(res.key_rejected); }
+                // The page's first key: nothing has been loaded yet.
+                if (first) { boot(); return; }
+                if (changed) { loadCatalog(); }
                 if (res.top_up_url) { CFG.topUpUrl = res.top_up_url; }
                 renderAccount(res.account);
             }
@@ -699,11 +776,22 @@
     }
 
     /**
-     * A failed step or job whose code says the money ran out gets a sentence in the
-     * page's language and the way to fix it, instead of the gateway's English message.
-     * Returns the node to show, or null for any other failure.
+     * A failed step or job whose code says the money ran out, or the key was refused,
+     * gets a sentence in the page's language and the way to fix it, instead of the
+     * gateway's English message. Returns the node to show, or null for any other failure.
      */
-    function paymentProblem(code) {
+    function fixableProblem(code) {
+        if (code === 'KEY_REJECTED') {
+            var keyBox = document.createElement('span');
+            keyBox.appendChild(document.createTextNode(L.error_key_rejected_step + ' '));
+            var manage = document.createElement('button');
+            manage.type = 'button';
+            manage.className = 'ai-btn';
+            manage.textContent = L.key_manage;
+            manage.addEventListener('click', function () { openKeyPanel(true); });
+            keyBox.appendChild(manage);
+            return keyBox;
+        }
         var text = code === 'INSUFFICIENT_BALANCE' ? L.error_insufficient_balance
             : code === 'KEY_CAP_REACHED' ? L.error_key_cap_reached : '';
         if (!text) { return null; }
@@ -725,9 +813,27 @@
         api('POST', '/settings/key', { scope: scope, key: value }).then(function (res) {
             if (!res.ok) { say(msg, res.message, 'error'); return; }
             say(msg, value ? L.key_saved : L.key_cleared, 'ok');
+            $(scope === 'site' ? 'ai-key-site-input' : 'ai-key-input').value = '';
+            // Whatever was known about the previous key no longer applies.
+            state.accountRequest++;
+            state.catalogRequest++;
+            renderAccount(null);
+            renderKeyRejected(null);
             renderKeyState(res.key);
             if (res.key.configured) { boot(); }
         });
+    }
+
+    /** Saving needs a value: an empty one means "remove" to the server, and that has its own button. */
+    function submitKey(scope, input) {
+        var value = input.value.trim();
+        if (!value) { say($('ai-key-msg'), L.key_placeholder, 'error'); input.focus(); return; }
+        saveKey(scope, value);
+    }
+
+    function removeKey(scope) {
+        if (!window.confirm(scope === 'site' ? L.key_remove_site_confirm : L.key_remove_confirm)) { return; }
+        saveKey(scope, '');
     }
 
     // ------------------------------------------------------------------
@@ -930,7 +1036,7 @@
             note.className = 'ai-turn ai-turn-assistant';
             note.innerHTML = '<span class="ai-turn-role">' + statusLabel(job.status) + '</span>';
             var p = document.createElement('p');
-            var jobProblem = job.status === 'failed' ? paymentProblem(job.error_code) : null;
+            var jobProblem = job.status === 'failed' ? fixableProblem(job.error_code) : null;
             if (jobProblem) { p.appendChild(jobProblem); } else { p.textContent = job.message; }
             note.appendChild(p);
             thread.appendChild(note);
@@ -1081,7 +1187,7 @@
             if (step.message && step.status === 'failed') {
                 var msg = document.createElement('div');
                 msg.className = 'ai-step-msg';
-                var problem = paymentProblem(step.error_code);
+                var problem = fixableProblem(step.error_code);
                 if (problem) { msg.appendChild(problem); } else { msg.textContent = step.message; }
                 card.appendChild(msg);
             }
@@ -1719,8 +1825,6 @@
         renderKeyState(CFG.key);
         if (!CFG.key || !CFG.key.configured) { return; }
         loadAccount();
-        // Back from paying on the gateway's tab: the balance is stale until asked again.
-        window.addEventListener('focus', loadAccount);
         loadCatalog().then(loadFolders).then(loadJobs);
     }
 
@@ -1809,13 +1913,21 @@
             if (event.key === 'Escape' && !$('ai-files').hidden) { closeFiles(); }
         });
 
-        $('ai-key-save').addEventListener('click', function () { saveKey('user', $('ai-key-input').value.trim()); });
-        $('ai-key-clear').addEventListener('click', function () { $('ai-key-input').value = ''; saveKey('user', ''); });
+        $('ai-key-save').addEventListener('click', function () { submitKey('user', $('ai-key-input')); });
+        $('ai-key-clear').addEventListener('click', function () { removeKey('user'); });
+        $('ai-key-manage').addEventListener('click', function () { openKeyPanel($('ai-key-panel').hidden); });
+        $('ai-key-close').addEventListener('click', function () { openKeyPanel(false); });
 
         var siteSave = $('ai-key-site-save');
         if (siteSave) {
-            siteSave.addEventListener('click', function () { saveKey('site', $('ai-key-site-input').value.trim()); });
+            siteSave.addEventListener('click', function () { submitKey('site', $('ai-key-site-input')); });
+            $('ai-key-site-clear').addEventListener('click', function () { removeKey('site'); });
         }
+
+        // Back from the gateway's tab, after paying or after deleting the key there:
+        // what the page knows about the account is stale until asked again. Without a key too:
+        // one may have been saved in another tab.
+        window.addEventListener('focus', loadAccount);
 
         bindEditor();
         boot();

@@ -187,9 +187,9 @@ class ModelCatalog
             @mkdir($dir, 0775, true);
         }
 
-        // Keyed by gateway host so a site pointed at a different gateway does
-        // not read the previous one's catalogue.
-        return $dir . '/models-' . substr(sha1(Config::baseUrl()), 0, 12) . '.json';
+        // Per gateway and per key: the gateway lists only the models that key may use, so a
+        // shared file would show one manager's list to everybody until it expired.
+        return $dir . '/models-' . $this->client->cacheTag() . '.json';
     }
 
     private function readCache(bool $ignoreTtl = false): ?array

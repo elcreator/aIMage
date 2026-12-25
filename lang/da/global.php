@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Fjern',
     'key_saved' => 'Nøglen er gemt og bekræftet.',
     'key_cleared' => 'Nøglen er fjernet.',
+    'key_manage' => 'Administrer nøgle',
+    'key_panel_title' => 'API-nøgle',
+    'key_close' => 'Luk',
+    'key_reconnect' => 'Forbind igen med ai.artur.work',
+    'key_remove_confirm' => 'Vil du fjerne din nøgle fra dette websted? Job, der stadig kører, stopper, medmindre der er en nøgle for hele webstedet. '
+        . 'Selve nøglen er gyldig, indtil du sletter den i din profil hos ai.artur.work.',
+    'key_remove_site_confirm' => 'Vil du fjerne nøglen for hele webstedet? Alle uden egen nøgle mister adgangen, og deres kørende job stopper. '
+        . 'Selve nøglen er gyldig, indtil du sletter den i din profil hos ai.artur.work.',
+    'key_one_per_site' => 'En konto hos ai.artur.work har én forbundet nøgle pr. websted: Når du forbinder igen, erstattes den forrige. '
+        . 'Forbind ikke din egen nøgle og nøglen for hele webstedet med den samme konto.',
+    'key_rejected_own' => 'ai.artur.work accepterer ikke længere din nøgle. Den er sandsynligvis blevet slettet eller udskiftet der. Forbind igen for at få en ny.',
+    'key_rejected_site' => 'ai.artur.work accepterer ikke længere nøglen for hele webstedet. Den er sandsynligvis blevet slettet eller udskiftet der. Forbind igen for at få en ny.',
+    'key_rejected_ask' => 'ai.artur.work accepterer ikke længere nøglen for hele webstedet. Bed en administrator om at forbinde den igen, eller forbind din egen nøgle.',
+    'key_rejected_config' => 'ai.artur.work accepterer ikke længere den nøgle for hele webstedet, der er sat i konfigurationen. Udskift den der, eller forbind din egen nøgle.',
+    'key_models_limited' => 'Kun nogle modeller vises: Denne nøgle blev ikke oprettet med Forbind, og ai.artur.work tilbyder kun mange af modellerne til forbundne plugins.',
+    'error_key_rejected_step' => 'ai.artur.work accepterede ikke nøglen. Kontrollér nøglen, eller forbind den igen, og kør derefter jobbet igen.',
 
     // Batching health
     'batching_unavailable' => 'Baggrundsbehandling er utilgængelig, så arbejdet starter ikke af sig selv.',

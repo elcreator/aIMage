@@ -29,7 +29,13 @@
             <h1>{{ __('aIMage::global.title') }}</h1>
             <p class="ai-sub">{{ __('aIMage::global.tagline') }}</p>
         </div>
-        <div class="ai-head-state"><div id="ai-key-state"></div><div id="ai-balance" hidden></div></div>
+        <div class="ai-head-state">
+            <div id="ai-key-state"></div>
+            <div id="ai-balance" hidden></div>
+            <button type="button" class="ai-btn ai-btn-small" id="ai-key-manage" aria-controls="ai-key-panel" aria-expanded="false" hidden>
+                <i class="fa fa-key" aria-hidden="true"></i> {{ __('aIMage::global.key_manage') }}
+            </button>
+        </div>
         @if (request()->query('connected') || request()->query('connect_failed'))
             <p class="ai-msg {{ request()->query('connected') ? 'is-ok' : 'is-error' }}" id="ai-connect-msg" role="status">{{ (string) request()->query('message', '') }}</p>
         @endif
@@ -47,6 +53,14 @@
     </nav>
 
     <div id="ai-view-ai" role="tabpanel" aria-labelledby="ai-mode-ai">
+
+    {{-- The gateway refuses the key in use: deleted, rotated or restricted there. The
+         link's scope follows the key that failed - see reconnectUrl() in the script. --}}
+    <div class="ai-alert ai-alert-warn" id="ai-key-alert" role="alert" hidden>
+        <span id="ai-key-alert-text"></span>
+        <small id="ai-key-alert-detail"></small>
+        <a class="ai-btn ai-btn-primary" id="ai-key-reconnect" href="{{ route('aimage.connect') }}" target="_top"></a>
+    </div>
 
     {{-- The money behind the key. Hidden until /account answers; a zero balance or a
          reached cap becomes a prompt with the way to fix it, not a failed step later. --}}
@@ -72,12 +86,15 @@
 
     {{-- The key gate. When no key is configured this is the only thing that
          matters on the page, so it renders first and the composer stays
-         disabled behind it. --}}
+         disabled behind it. With a key, "Manage key" opens the same panel. --}}
     <section class="ai-panel ai-key-panel" id="ai-key-panel" hidden>
-        <h2>{{ __('aIMage::global.key_needed_title') }}</h2>
+        <div class="ai-key-head">
+            <h2 id="ai-key-title">{{ __('aIMage::global.key_needed_title') }}</h2>
+            <button type="button" class="ai-btn ai-btn-small" id="ai-key-close" hidden>{{ __('aIMage::global.key_close') }}</button>
+        </div>
         {{-- The gateway name in the copy doubles as a link to the profile page
              where a key can be created; the text itself is escaped first. --}}
-        <p>{!! str_replace(
+        <p id="ai-key-intro">{!! str_replace(
             'ai.artur.work',
             '<a href="https://ai.artur.work/profile" target="_blank">ai.artur.work</a>',
             e(__('aIMage::global.key_needed_body'))
@@ -86,9 +103,7 @@
         {{-- "Connect with ai.artur.work": the gateway creates a key for this site with a
              monthly cap once its owner presses Allow; nothing is copied. Top-level
              navigation, because the consent page cannot be framed. --}}
-        @if (!empty($keyState['unreadable']['own']) || !empty($keyState['unreadable']['site']))
-            <p class="ai-msg is-error" id="ai-key-unreadable" role="alert">{{ __('aIMage::global.key_unreadable') }}</p>
-        @endif
+        <p class="ai-msg is-error" id="ai-key-unreadable" role="alert" hidden>{{ __('aIMage::global.key_unreadable') }}</p>
 
         <div class="ai-connect" id="ai-connect">
             <div class="ai-row">
@@ -102,18 +117,19 @@
                 @endif
             </div>
             <p class="ai-hint">{{ __('aIMage::global.connect_hint') }}</p>
+            <p class="ai-hint">{{ __('aIMage::global.key_one_per_site') }}</p>
             <p class="ai-hint">{{ __('aIMage::global.connect_or_paste') }}</p>
         </div>
 
         <div class="ai-key-form">
-            <label for="ai-key-input">{{ __('aIMage::global.key_your_own') }}</label>
+            <label for="ai-key-input">{{ __('aIMage::global.key_your_own') }} <span id="ai-key-own-masked"></span></label>
             <div class="ai-row">
                 <input type="password" id="ai-key-input" autocomplete="off" spellcheck="false"
                        placeholder="{{ __('aIMage::global.key_placeholder') }}">
                 <button type="button" class="ai-btn ai-btn-primary" id="ai-key-save">
                     {{ __('aIMage::global.key_save') }}
                 </button>
-                <button type="button" class="ai-btn" id="ai-key-clear">
+                <button type="button" class="ai-btn ai-btn-danger" id="ai-key-clear" hidden>
                     {{ __('aIMage::global.key_clear') }}
                 </button>
             </div>
@@ -121,7 +137,7 @@
 
         @if ($canManageSiteKey)
             <div class="ai-key-form ai-key-site">
-                <label for="ai-key-site-input">{{ __('aIMage::global.key_site') }}</label>
+                <label for="ai-key-site-input">{{ __('aIMage::global.key_site') }} <span id="ai-key-site-masked"></span></label>
                 <div class="ai-row">
                     <input type="password" id="ai-key-site-input" autocomplete="off" spellcheck="false"
                            placeholder="{{ __('aIMage::global.key_placeholder') }}"
@@ -129,6 +145,9 @@
                     <button type="button" class="ai-btn" id="ai-key-site-save"
                             @if ($keyState['site_key_from_config']) disabled @endif>
                         {{ __('aIMage::global.key_save') }}
+                    </button>
+                    <button type="button" class="ai-btn ai-btn-danger" id="ai-key-site-clear" hidden>
+                        {{ __('aIMage::global.key_clear') }}
                     </button>
                 </div>
                 @if ($keyState['site_key_from_config'])
@@ -139,7 +158,7 @@
 
         <p class="ai-msg" id="ai-key-msg" role="status"></p>
 
-        <p class="ai-hint ai-key-editor">
+        <p class="ai-hint ai-key-editor" id="ai-key-editor">
             {{ __('aIMage::global.editor_no_key_hint') }}
             <button type="button" class="ai-btn ai-btn-small" data-mode-switch="editor">
                 <i class="fa fa-paint-brush" aria-hidden="true"></i> {{ __('aIMage::global.mode_editor') }}
@@ -190,6 +209,11 @@
                         </span>
                     </label>
                 </div>
+
+                <p class="ai-hint" id="ai-models-limited" hidden>
+                    {{ __('aIMage::global.key_models_limited') }}
+                    <a id="ai-models-connect" href="{{ route('aimage.connect') }}" target="_top">{{ __('aIMage::global.connect_button') }}</a>
+                </p>
 
                 {{-- Model-specific controls. Rebuilt from the catalogue when a
                      model changes, because which sizes and qualities are legal
@@ -329,6 +353,7 @@
         'scope' => $scope,
         'batching' => $batching,
         'canManageSiteKey' => $canManageSiteKey,
+        'connectUrls' => ['user' => route('aimage.connect'), 'site' => route('aimage.connect', ['scope' => 'site'])],
         'features' => $features,
         'editor' => $editor,
         'lang' => [
@@ -387,6 +412,19 @@
             'analysis_missing' => __('aIMage::global.analysis_missing'),
             'key_saved' => __('aIMage::global.key_saved'),
             'key_cleared' => __('aIMage::global.key_cleared'),
+            'key_needed_title' => __('aIMage::global.key_needed_title'),
+            'key_panel_title' => __('aIMage::global.key_panel_title'),
+            'key_placeholder' => __('aIMage::global.key_placeholder'),
+            'key_manage' => __('aIMage::global.key_manage'),
+            'key_reconnect' => __('aIMage::global.key_reconnect'),
+            'connect_button' => __('aIMage::global.connect_button'),
+            'key_remove_confirm' => __('aIMage::global.key_remove_confirm'),
+            'key_remove_site_confirm' => __('aIMage::global.key_remove_site_confirm'),
+            'key_rejected_own' => __('aIMage::global.key_rejected_own'),
+            'key_rejected_site' => __('aIMage::global.key_rejected_site'),
+            'key_rejected_ask' => __('aIMage::global.key_rejected_ask'),
+            'key_rejected_config' => __('aIMage::global.key_rejected_config'),
+            'error_key_rejected_step' => __('aIMage::global.error_key_rejected_step'),
             'recording' => __('aIMage::global.recording'),
             'transcribing' => __('aIMage::global.transcribing'),
             'record' => __('aIMage::global.record'),

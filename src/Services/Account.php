@@ -2,6 +2,8 @@
 
 namespace Elcreator\aIMage\Services;
 
+use Elcreator\aIMage\Gateway\Client;
+use Elcreator\aIMage\Gateway\Connect;
 use Elcreator\aIMage\Gateway\GatewayException;
 use Elcreator\aIMage\Support\Config;
 
@@ -12,28 +14,34 @@ use Elcreator\aIMage\Support\Config;
  * `GET /account` is cheap and free, and the page only asks on load, so nothing is
  * cached. A failure is never an error for the page: the balance is a courtesy, and a
  * gateway that is down must not hide the workbench - the answer is simply null.
+ *
+ * One failure is told apart: the gateway refusing the key itself (deleted, rotated or
+ * restricted there). Nothing here can work until the site is connected again.
  */
 final class Account
 {
-    public function __construct(private readonly Actor $actor)
+    public function __construct(private readonly Actor $actor, private readonly ?Client $client = null)
     {
     }
 
     /**
-     * @return array{balance_eur:?float, low_balance:bool, threshold_eur:?float, cap_eur:?float,
-     *               spent_eur:?float, period:?string, resets_at:?string, top_up_url:string}|null
+     * `account` is null when it cannot be read; `key_rejected` is the gateway's own
+     * explanation when the reason is the key, null otherwise.
+     *
+     * @return array{account: array{balance_eur:?float, low_balance:bool, threshold_eur:?float, cap_eur:?float,
+     *               spent_eur:?float, period:?string, resets_at:?string, models_limited:bool, top_up_url:string}|null, key_rejected: ?string}
      */
-    public function summary(): ?array
+    public function state(): array
     {
-        $client = $this->actor->client();
+        $client = $this->client ?? $this->actor->client();
         if ($client === null) {
-            return null;
+            return ['account' => null, 'key_rejected' => null];
         }
 
         try {
-            return self::normalise($client->account());
-        } catch (GatewayException) {
-            return null;
+            return ['account' => self::normalise($client->account()), 'key_rejected' => null];
+        } catch (GatewayException $e) {
+            return ['account' => null, 'key_rejected' => $e->isAuthFailure() ? $e->getMessage() : null];
         }
     }
 
@@ -52,6 +60,9 @@ final class Account
             'spent_eur' => $number($key['spentEur'] ?? null),
             'period' => $text($key['period'] ?? null),
             'resets_at' => $text($key['resetsAt'] ?? null),
+            // Some vendors allow their models in our plugins but not over a general API, so the
+            // gateway offers a key made by hand fewer of them than one from Connect.
+            'models_limited' => array_key_exists('app', $key) && $key['app'] !== Connect::APP,
             'top_up_url' => $text($raw['topUpUrl'] ?? null) ?? self::fallbackTopUpUrl(),
         ];
     }

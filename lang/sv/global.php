@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Ta bort',
     'key_saved' => 'Nyckeln har sparats och verifierats.',
     'key_cleared' => 'Nyckeln har tagits bort.',
+    'key_manage' => 'Hantera nyckel',
+    'key_panel_title' => 'API-nyckel',
+    'key_close' => 'Stäng',
+    'key_reconnect' => 'Anslut till ai.artur.work igen',
+    'key_remove_confirm' => 'Ta bort din nyckel från den här webbplatsen? Jobb som fortfarande körs stoppas om det inte finns en nyckel för hela webbplatsen. '
+        . 'Själva nyckeln är giltig tills du raderar den i din profil hos ai.artur.work.',
+    'key_remove_site_confirm' => 'Ta bort nyckeln för hela webbplatsen? Alla utan egen nyckel förlorar åtkomsten och deras pågående jobb stoppas. '
+        . 'Själva nyckeln är giltig tills du raderar den i din profil hos ai.artur.work.',
+    'key_one_per_site' => 'Ett konto hos ai.artur.work har en ansluten nyckel per webbplats: om du ansluter igen ersätts den tidigare. '
+        . 'Anslut inte din egen nyckel och nyckeln för hela webbplatsen med samma konto.',
+    'key_rejected_own' => 'ai.artur.work godtar inte längre din nyckel. Den har troligen raderats eller ersatts där. Anslut igen för att få en ny.',
+    'key_rejected_site' => 'ai.artur.work godtar inte längre nyckeln för hela webbplatsen. Den har troligen raderats eller ersatts där. Anslut igen för att få en ny.',
+    'key_rejected_ask' => 'ai.artur.work godtar inte längre nyckeln för hela webbplatsen. Be en administratör att ansluta den igen, eller anslut din egen nyckel.',
+    'key_rejected_config' => 'ai.artur.work godtar inte längre nyckeln för hela webbplatsen som är satt i konfigurationen. Ersätt den där, eller anslut din egen nyckel.',
+    'key_models_limited' => 'Bara vissa modeller visas: den här nyckeln skapades inte med Anslut, och ai.artur.work erbjuder många modeller endast till anslutna insticksprogram.',
+    'error_key_rejected_step' => 'ai.artur.work godtog inte nyckeln. Kontrollera nyckeln eller anslut den igen och kör sedan jobbet på nytt.',
 
     // Batching health
     'batching_unavailable' => 'Bakgrundsbearbetning är inte tillgänglig, så arbetet startar inte av sig självt.',

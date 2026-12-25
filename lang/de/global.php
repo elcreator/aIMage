@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Entfernen',
     'key_saved' => 'Schlüssel gespeichert und geprüft.',
     'key_cleared' => 'Schlüssel entfernt.',
+    'key_manage' => 'Schlüssel verwalten',
+    'key_panel_title' => 'API-Schlüssel',
+    'key_close' => 'Schließen',
+    'key_reconnect' => 'Erneut mit ai.artur.work verbinden',
+    'key_remove_confirm' => 'Ihren Schlüssel von dieser Website entfernen? Noch laufende Aufträge werden angehalten, sofern es keinen websiteweiten Schlüssel gibt. '
+        . 'Der Schlüssel selbst bleibt gültig, bis Sie ihn in Ihrem Profil bei ai.artur.work löschen.',
+    'key_remove_site_confirm' => 'Den websiteweiten Schlüssel entfernen? Alle ohne eigenen Schlüssel verlieren den Zugriff, und ihre laufenden Aufträge werden angehalten. '
+        . 'Der Schlüssel selbst bleibt gültig, bis Sie ihn in Ihrem Profil bei ai.artur.work löschen.',
+    'key_one_per_site' => 'Ein Konto bei ai.artur.work hat pro Website einen verbundenen Schlüssel: Erneutes Verbinden ersetzt den bisherigen. '
+        . 'Verbinden Sie Ihren eigenen und den websiteweiten Schlüssel nicht mit demselben Konto.',
+    'key_rejected_own' => 'ai.artur.work akzeptiert Ihren Schlüssel nicht mehr. Er wurde dort vermutlich gelöscht oder ersetzt. Verbinden Sie sich erneut, um einen neuen zu erhalten.',
+    'key_rejected_site' => 'ai.artur.work akzeptiert den websiteweiten Schlüssel nicht mehr. Er wurde dort vermutlich gelöscht oder ersetzt. Verbinden Sie sich erneut, um einen neuen zu erhalten.',
+    'key_rejected_ask' => 'ai.artur.work akzeptiert den websiteweiten Schlüssel nicht mehr. Bitten Sie einen Administrator, ihn erneut zu verbinden, oder verbinden Sie Ihren eigenen Schlüssel.',
+    'key_rejected_config' => 'ai.artur.work akzeptiert den in der Konfiguration gesetzten websiteweiten Schlüssel nicht mehr. Ersetzen Sie ihn dort oder verbinden Sie Ihren eigenen Schlüssel.',
+    'key_models_limited' => 'Es werden nur einige Modelle angezeigt: Dieser Schlüssel wurde nicht über „Verbinden“ erstellt, und ai.artur.work bietet viele Modelle nur verbundenen Plugins an.',
+    'error_key_rejected_step' => 'ai.artur.work hat den Schlüssel nicht akzeptiert. Prüfen Sie den Schlüssel oder verbinden Sie ihn erneut und starten Sie den Auftrag dann noch einmal.',
 
     // Batching health
     'batching_unavailable' => 'Die Hintergrundverarbeitung ist nicht verfügbar, daher läuft die Arbeit nicht von selbst.',

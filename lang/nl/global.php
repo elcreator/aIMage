@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Verwijderen',
     'key_saved' => 'Sleutel opgeslagen en geverifieerd.',
     'key_cleared' => 'Sleutel verwijderd.',
+    'key_manage' => 'Sleutel beheren',
+    'key_panel_title' => 'API-sleutel',
+    'key_close' => 'Sluiten',
+    'key_reconnect' => 'Opnieuw verbinden met ai.artur.work',
+    'key_remove_confirm' => 'Uw sleutel van deze site verwijderen? Taken die nog lopen, stoppen tenzij er een sitebrede sleutel is. '
+        . 'De sleutel zelf blijft geldig totdat u hem verwijdert in uw profiel bij ai.artur.work.',
+    'key_remove_site_confirm' => 'De sitebrede sleutel verwijderen? Iedereen zonder eigen sleutel verliest de toegang en hun lopende taken stoppen. '
+        . 'De sleutel zelf blijft geldig totdat u hem verwijdert in uw profiel bij ai.artur.work.',
+    'key_one_per_site' => 'Een account bij ai.artur.work heeft één verbonden sleutel per site: opnieuw verbinden vervangt de vorige. '
+        . 'Verbind uw eigen sleutel en de sitebrede sleutel niet met hetzelfde account.',
+    'key_rejected_own' => 'ai.artur.work accepteert uw sleutel niet meer. Waarschijnlijk is hij daar verwijderd of vervangen. Verbind opnieuw om een nieuwe te krijgen.',
+    'key_rejected_site' => 'ai.artur.work accepteert de sitebrede sleutel niet meer. Waarschijnlijk is hij daar verwijderd of vervangen. Verbind opnieuw om een nieuwe te krijgen.',
+    'key_rejected_ask' => 'ai.artur.work accepteert de sitebrede sleutel niet meer. Vraag een beheerder om hem opnieuw te verbinden, of verbind uw eigen sleutel.',
+    'key_rejected_config' => 'ai.artur.work accepteert de sitebrede sleutel uit de configuratie niet meer. Vervang hem daar, of verbind uw eigen sleutel.',
+    'key_models_limited' => 'Alleen sommige modellen worden getoond: deze sleutel is niet met Verbinden aangemaakt, en ai.artur.work biedt veel modellen alleen aan verbonden plug-ins aan.',
+    'error_key_rejected_step' => 'ai.artur.work heeft de sleutel niet geaccepteerd. Controleer de sleutel of verbind hem opnieuw en voer de taak daarna opnieuw uit.',
 
     // Batching health
     'batching_unavailable' => 'Achtergrondverwerking is niet beschikbaar, dus het werk start niet vanzelf.',

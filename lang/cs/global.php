@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Odebrat',
     'key_saved' => 'Klíč uložen a ověřen.',
     'key_cleared' => 'Klíč odebrán.',
+    'key_manage' => 'Spravovat klíč',
+    'key_panel_title' => 'Klíč API',
+    'key_close' => 'Zavřít',
+    'key_reconnect' => 'Znovu připojit k ai.artur.work',
+    'key_remove_confirm' => 'Odebrat váš klíč z tohoto webu? Úlohy, které ještě běží, se zastaví, pokud není nastaven klíč webu. '
+        . 'Samotný klíč zůstává platný, dokud ho nesmažete ve svém profilu na ai.artur.work.',
+    'key_remove_site_confirm' => 'Odebrat klíč webu? Všichni bez vlastního klíče ztratí přístup a jejich běžící úlohy se zastaví. '
+        . 'Samotný klíč zůstává platný, dokud ho nesmažete ve svém profilu na ai.artur.work.',
+    'key_one_per_site' => 'Účet ai.artur.work má pro každý web jeden připojený klíč: nové připojení nahradí ten předchozí. '
+        . 'Nepřipojujte vlastní klíč a klíč webu pomocí stejného účtu.',
+    'key_rejected_own' => 'ai.artur.work už váš klíč nepřijímá. Pravděpodobně tam byl smazán nebo nahrazen. Připojte se znovu a získejte nový.',
+    'key_rejected_site' => 'ai.artur.work už klíč webu nepřijímá. Pravděpodobně tam byl smazán nebo nahrazen. Připojte se znovu a získejte nový.',
+    'key_rejected_ask' => 'ai.artur.work už klíč webu nepřijímá. Požádejte správce, aby ho znovu připojil, nebo připojte vlastní klíč.',
+    'key_rejected_config' => 'ai.artur.work už nepřijímá klíč webu nastavený v konfiguraci. Nahraďte ho tam, nebo připojte vlastní klíč.',
+    'key_models_limited' => 'Zobrazeny jsou jen některé modely: tento klíč nebyl vytvořen tlačítkem Připojit a ai.artur.work nabízí mnoho modelů jen připojeným pluginům.',
+    'error_key_rejected_step' => 'ai.artur.work klíč nepřijal. Zkontrolujte klíč nebo ho znovu připojte a pak spusťte úlohu znovu.',
 
     // Batching health
     'batching_unavailable' => 'Zpracování na pozadí není k dispozici, práce se sama nespustí.',

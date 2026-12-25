@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Eliminar',
     'key_saved' => 'Clave guardada y verificada.',
     'key_cleared' => 'Clave eliminada.',
+    'key_manage' => 'Gestionar clave',
+    'key_panel_title' => 'Clave API',
+    'key_close' => 'Cerrar',
+    'key_reconnect' => 'Volver a conectar con ai.artur.work',
+    'key_remove_confirm' => '¿Eliminar tu clave de este sitio? Los trabajos que aún estén en curso se detendrán, salvo que haya una clave del sitio. '
+        . 'La clave en sí sigue siendo válida hasta que la elimines en tu perfil de ai.artur.work.',
+    'key_remove_site_confirm' => '¿Eliminar la clave del sitio? Quienes no tengan una clave propia perderán el acceso y sus trabajos en curso se detendrán. '
+        . 'La clave en sí sigue siendo válida hasta que la elimines en tu perfil de ai.artur.work.',
+    'key_one_per_site' => 'Una cuenta de ai.artur.work tiene una sola clave conectada por sitio: al conectar de nuevo se sustituye la anterior. '
+        . 'No conectes tu propia clave y la clave del sitio con la misma cuenta.',
+    'key_rejected_own' => 'ai.artur.work ya no acepta tu clave. Probablemente se eliminó o se sustituyó allí. Vuelve a conectar para obtener una nueva.',
+    'key_rejected_site' => 'ai.artur.work ya no acepta la clave del sitio. Probablemente se eliminó o se sustituyó allí. Vuelve a conectar para obtener una nueva.',
+    'key_rejected_ask' => 'ai.artur.work ya no acepta la clave del sitio. Pide a un administrador que vuelva a conectarla o conecta tu propia clave.',
+    'key_rejected_config' => 'ai.artur.work ya no acepta la clave del sitio definida en la configuración. Sustitúyela allí o conecta tu propia clave.',
+    'key_models_limited' => 'Solo se muestran algunos modelos: esta clave no se creó con Conectar, y ai.artur.work ofrece muchos modelos solo a los plugins conectados.',
+    'error_key_rejected_step' => 'ai.artur.work no aceptó la clave. Comprueba la clave o vuelve a conectarla y ejecuta de nuevo el trabajo.',
 
     // Batching health
     'batching_unavailable' => 'El procesamiento en segundo plano no está disponible, así que el trabajo no se ejecutará solo.',

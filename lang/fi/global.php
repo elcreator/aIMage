@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Poista',
     'key_saved' => 'Avain tallennettu ja vahvistettu.',
     'key_cleared' => 'Avain poistettu.',
+    'key_manage' => 'Hallitse avainta',
+    'key_panel_title' => 'API-avain',
+    'key_close' => 'Sulje',
+    'key_reconnect' => 'Yhdistä uudelleen ai.artur.workiin',
+    'key_remove_confirm' => 'Poistetaanko avaimesi tältä sivustolta? Vielä käynnissä olevat työt pysähtyvät, ellei sivustolla ole yhteistä avainta. '
+        . 'Itse avain pysyy voimassa, kunnes poistat sen ai.artur.work-profiilissasi.',
+    'key_remove_site_confirm' => 'Poistetaanko sivuston yhteinen avain? Kaikki, joilla ei ole omaa avainta, menettävät käyttöoikeuden, ja heidän käynnissä olevat työnsä pysähtyvät. '
+        . 'Itse avain pysyy voimassa, kunnes poistat sen ai.artur.work-profiilissasi.',
+    'key_one_per_site' => 'ai.artur.work-tilillä on yksi yhdistetty avain sivustoa kohden: uudelleen yhdistäminen korvaa edellisen. '
+        . 'Älä yhdistä omaa avaintasi ja sivuston yhteistä avainta samalla tilillä.',
+    'key_rejected_own' => 'ai.artur.work ei enää hyväksy avaintasi. Se on todennäköisesti poistettu tai korvattu siellä. Yhdistä uudelleen, niin saat uuden.',
+    'key_rejected_site' => 'ai.artur.work ei enää hyväksy sivuston yhteistä avainta. Se on todennäköisesti poistettu tai korvattu siellä. Yhdistä uudelleen, niin saat uuden.',
+    'key_rejected_ask' => 'ai.artur.work ei enää hyväksy sivuston yhteistä avainta. Pyydä ylläpitäjää yhdistämään se uudelleen tai yhdistä oma avaimesi.',
+    'key_rejected_config' => 'ai.artur.work ei enää hyväksy asetustiedostossa asetettua sivuston yhteistä avainta. Vaihda se siellä tai yhdistä oma avaimesi.',
+    'key_models_limited' => 'Vain osa malleista näytetään: tätä avainta ei luotu Yhdistä-painikkeella, ja ai.artur.work tarjoaa monia malleja vain yhdistetyille lisäosille.',
+    'error_key_rejected_step' => 'ai.artur.work ei hyväksynyt avainta. Tarkista avain tai yhdistä se uudelleen ja suorita työ sitten uudelleen.',
 
     // Batching health
     'batching_unavailable' => 'Taustakäsittely ei ole käytettävissä, joten työ ei käynnisty itsestään.',

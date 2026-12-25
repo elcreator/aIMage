@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Usuń',
     'key_saved' => 'Klucz zapisany i zweryfikowany.',
     'key_cleared' => 'Klucz usunięty.',
+    'key_manage' => 'Zarządzaj kluczem',
+    'key_panel_title' => 'Klucz API',
+    'key_close' => 'Zamknij',
+    'key_reconnect' => 'Połącz ponownie z ai.artur.work',
+    'key_remove_confirm' => 'Usunąć Twój klucz z tej witryny? Zadania, które jeszcze trwają, zostaną zatrzymane, chyba że istnieje klucz witryny. '
+        . 'Sam klucz pozostaje ważny, dopóki nie usuniesz go w swoim profilu w ai.artur.work.',
+    'key_remove_site_confirm' => 'Usunąć klucz witryny? Wszyscy, którzy nie mają własnego klucza, stracą dostęp, a ich trwające zadania zostaną zatrzymane. '
+        . 'Sam klucz pozostaje ważny, dopóki nie usuniesz go w swoim profilu w ai.artur.work.',
+    'key_one_per_site' => 'Konto ai.artur.work ma jeden połączony klucz na witrynę: ponowne połączenie zastępuje poprzedni. '
+        . 'Nie łącz własnego klucza i klucza witryny za pomocą tego samego konta.',
+    'key_rejected_own' => 'ai.artur.work nie akceptuje już Twojego klucza. Prawdopodobnie został tam usunięty lub zastąpiony. Połącz się ponownie, aby otrzymać nowy.',
+    'key_rejected_site' => 'ai.artur.work nie akceptuje już klucza witryny. Prawdopodobnie został tam usunięty lub zastąpiony. Połącz się ponownie, aby otrzymać nowy.',
+    'key_rejected_ask' => 'ai.artur.work nie akceptuje już klucza witryny. Poproś administratora o ponowne połączenie go albo połącz własny klucz.',
+    'key_rejected_config' => 'ai.artur.work nie akceptuje już klucza witryny ustawionego w konfiguracji. Zastąp go tam albo połącz własny klucz.',
+    'key_models_limited' => 'Widoczne są tylko niektóre modele: ten klucz nie został utworzony przyciskiem Połącz, a ai.artur.work udostępnia wiele modeli tylko połączonym wtyczkom.',
+    'error_key_rejected_step' => 'ai.artur.work nie zaakceptował klucza. Sprawdź klucz lub połącz go ponownie, a następnie uruchom zadanie jeszcze raz.',
 
     // Batching health
     'batching_unavailable' => 'Przetwarzanie w tle jest niedostępne, więc praca nie uruchomi się sama.',

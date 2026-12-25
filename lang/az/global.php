@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Sil',
     'key_saved' => 'Açar yadda saxlanıldı və yoxlanıldı.',
     'key_cleared' => 'Açar silindi.',
+    'key_manage' => 'Açarı idarə et',
+    'key_panel_title' => 'API açarı',
+    'key_close' => 'Bağla',
+    'key_reconnect' => 'ai.artur.work ilə yenidən qoşul',
+    'key_remove_confirm' => 'Açarınız bu saytdan silinsin? Saytın ümumi açarı yoxdursa, hələ icra olunan işlər dayanacaq. '
+        . 'Açarın özü ai.artur.work profilinizdə silənə qədər etibarlı qalır.',
+    'key_remove_site_confirm' => 'Saytın ümumi açarı silinsin? Öz açarı olmayan hər kəs girişi itirəcək və onların icra olunan işləri dayanacaq. '
+        . 'Açarın özü ai.artur.work profilinizdə silənə qədər etibarlı qalır.',
+    'key_one_per_site' => 'ai.artur.work hesabının hər sayt üçün bir qoşulmuş açarı olur: yenidən qoşulma əvvəlkini əvəz edir. '
+        . 'Öz açarınızı və saytın ümumi açarını eyni hesabla qoşmayın.',
+    'key_rejected_own' => 'ai.artur.work artıq açarınızı qəbul etmir. Çox güman ki, o, orada silinib və ya əvəz olunub. Yenisini almaq üçün yenidən qoşulun.',
+    'key_rejected_site' => 'ai.artur.work artıq saytın ümumi açarını qəbul etmir. Çox güman ki, o, orada silinib və ya əvəz olunub. Yenisini almaq üçün yenidən qoşulun.',
+    'key_rejected_ask' => 'ai.artur.work artıq saytın ümumi açarını qəbul etmir. Administratordan onu yenidən qoşmasını xahiş edin və ya öz açarınızı qoşun.',
+    'key_rejected_config' => 'ai.artur.work artıq konfiqurasiyada təyin edilmiş ümumi sayt açarını qəbul etmir. Onu orada əvəz edin və ya öz açarınızı qoşun.',
+    'key_models_limited' => 'Yalnız bəzi modellər göstərilir: bu açar «Qoşul» düyməsi ilə yaradılmayıb, ai.artur.work isə bir çox modeli yalnız qoşulmuş plaginlərə təqdim edir.',
+    'error_key_rejected_step' => 'ai.artur.work açarı qəbul etmədi. Açarı yoxlayın və ya yenidən qoşun, sonra işi yenidən işə salın.',
 
     // Batching health
     'batching_unavailable' => 'Fon emalı əlçatmazdır, buna görə iş öz-özünə işə düşməyəcək.',

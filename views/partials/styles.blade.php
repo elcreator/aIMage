@@ -121,6 +121,8 @@
 
     .ai-row { display: flex; gap: 0.5rem; align-items: center; }
     .ai-row input { flex: 1; }
+    .ai-head-state .ai-btn { margin-top: 0.35rem; }
+    .ai-key-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
     .ai-key-form { margin-top: 0.75rem; }
     .ai-key-form > label { display: block; font-size: 0.78rem; color: var(--ai-muted); margin-bottom: 0.25rem; }
     .ai-key-site { padding-top: 0.75rem; border-top: 1px dashed var(--ai-border); }

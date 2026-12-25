@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Remover',
     'key_saved' => 'Chave guardada e verificada.',
     'key_cleared' => 'Chave removida.',
+    'key_manage' => 'Gerir chave',
+    'key_panel_title' => 'Chave de API',
+    'key_close' => 'Fechar',
+    'key_reconnect' => 'Voltar a conectar a ai.artur.work',
+    'key_remove_confirm' => 'Remover a sua chave deste site? Os trabalhos ainda em curso serão interrompidos, a menos que exista uma chave do site. '
+        . 'A chave em si continua válida até a eliminar no seu perfil ai.artur.work.',
+    'key_remove_site_confirm' => 'Remover a chave do site? Quem não tiver uma chave própria perde o acesso, e os seus trabalhos em curso serão interrompidos. '
+        . 'A chave em si continua válida até a eliminar no seu perfil ai.artur.work.',
+    'key_one_per_site' => 'Uma conta ai.artur.work tem uma única chave conectada por site: conectar novamente substitui a anterior. '
+        . 'Não conecte a sua própria chave e a chave do site com a mesma conta.',
+    'key_rejected_own' => 'ai.artur.work já não aceita a sua chave. Provavelmente foi eliminada ou substituída lá. Volte a conectar para obter uma nova.',
+    'key_rejected_site' => 'ai.artur.work já não aceita a chave do site. Provavelmente foi eliminada ou substituída lá. Volte a conectar para obter uma nova.',
+    'key_rejected_ask' => 'ai.artur.work já não aceita a chave do site. Peça a um administrador que volte a conectá-la, ou conecte a sua própria chave.',
+    'key_rejected_config' => 'ai.artur.work já não aceita a chave do site definida na configuração. Substitua-a lá, ou conecte a sua própria chave.',
+    'key_models_limited' => 'Só são apresentados alguns modelos: esta chave não foi criada com Conectar, e ai.artur.work oferece muitos modelos apenas a plugins conectados.',
+    'error_key_rejected_step' => 'ai.artur.work não aceitou a chave. Verifique ou volte a conectar a chave e execute o trabalho novamente.',
 
     // Batching health
     'batching_unavailable' => 'O processamento em segundo plano está indisponível, por isso o trabalho não será executado sozinho.',

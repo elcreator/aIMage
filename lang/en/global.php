@@ -101,6 +101,22 @@ return [
     'key_clear' => 'Remove',
     'key_saved' => 'Key saved and verified.',
     'key_cleared' => 'Key removed.',
+    'key_manage' => 'Manage key',
+    'key_panel_title' => 'API key',
+    'key_close' => 'Close',
+    'key_reconnect' => 'Reconnect to ai.artur.work',
+    'key_remove_confirm' => 'Remove your key from this site? Tasks that are still running will stop unless there is a site-wide key. '
+        . 'The key itself stays valid until you delete it in your ai.artur.work profile.',
+    'key_remove_site_confirm' => 'Remove the site-wide key? Everyone without a key of their own loses access, and their running tasks will stop. '
+        . 'The key itself stays valid until you delete it in your ai.artur.work profile.',
+    'key_one_per_site' => 'An ai.artur.work account has one connected key per site: connecting again replaces the previous one. '
+        . 'Do not connect your own key and the site-wide key with the same account.',
+    'key_rejected_own' => 'ai.artur.work no longer accepts your key. It was probably deleted or replaced there. Reconnect to get a new one.',
+    'key_rejected_site' => 'ai.artur.work no longer accepts the site-wide key. It was probably deleted or replaced there. Reconnect to get a new one.',
+    'key_rejected_ask' => 'ai.artur.work no longer accepts the site-wide key. Ask an administrator to reconnect it, or connect your own key.',
+    'key_rejected_config' => 'ai.artur.work no longer accepts the site-wide key set in configuration. Replace it there, or connect your own key.',
+    'key_models_limited' => 'Only some models are listed: this key was not made with Connect, and ai.artur.work offers many models only to connected plugins.',
+    'error_key_rejected_step' => 'ai.artur.work did not accept the key. Check or reconnect the key, then run the job again.',
 
     // Batching health
     'batching_unavailable' => 'Background processing is unavailable, so work will not run on its own.',

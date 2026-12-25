@@ -723,7 +723,8 @@ class Executor
         }
 
         $step->markFailed(
-            $e->paymentCode() ?? $e->errorCode ?: ($e->isAuthFailure() ? 'KEY_REJECTED' : 'PROVIDER_FAILED'),
+            // The gateway names a 401 itself (`authentication_error`), so ask this before errorCode.
+            $e->isAuthFailure() ? 'KEY_REJECTED' : ($e->paymentCode() ?? ($e->errorCode ?: 'PROVIDER_FAILED')),
             $e->getMessage()
         );
     }

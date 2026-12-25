@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Supprimer',
     'key_saved' => 'Clé enregistrée et vérifiée.',
     'key_cleared' => 'Clé supprimée.',
+    'key_manage' => 'Gérer la clé',
+    'key_panel_title' => 'Clé API',
+    'key_close' => 'Fermer',
+    'key_reconnect' => 'Se reconnecter à ai.artur.work',
+    'key_remove_confirm' => 'Supprimer votre clé de ce site ? Les tâches encore en cours s’arrêteront, sauf s’il existe une clé du site. '
+        . 'La clé elle-même reste valide jusqu’à ce que vous la supprimiez dans votre profil ai.artur.work.',
+    'key_remove_site_confirm' => 'Supprimer la clé du site ? Toutes les personnes sans clé personnelle perdront l’accès et leurs tâches en cours s’arrêteront. '
+        . 'La clé elle-même reste valide jusqu’à ce que vous la supprimiez dans votre profil ai.artur.work.',
+    'key_one_per_site' => 'Un compte ai.artur.work a une seule clé connectée par site : une nouvelle connexion remplace la précédente. '
+        . 'Ne connectez pas votre propre clé et la clé du site avec le même compte.',
+    'key_rejected_own' => 'ai.artur.work n’accepte plus votre clé. Elle y a probablement été supprimée ou remplacée. Reconnectez-vous pour en obtenir une nouvelle.',
+    'key_rejected_site' => 'ai.artur.work n’accepte plus la clé du site. Elle y a probablement été supprimée ou remplacée. Reconnectez-vous pour en obtenir une nouvelle.',
+    'key_rejected_ask' => 'ai.artur.work n’accepte plus la clé du site. Demandez à un administrateur de la reconnecter, ou connectez votre propre clé.',
+    'key_rejected_config' => 'ai.artur.work n’accepte plus la clé du site définie dans la configuration. Remplacez-la à cet endroit, ou connectez votre propre clé.',
+    'key_models_limited' => 'Seuls certains modèles sont affichés : cette clé n’a pas été créée avec « Se connecter », et ai.artur.work ne propose de nombreux modèles qu’aux plugins connectés.',
+    'error_key_rejected_step' => 'ai.artur.work n’a pas accepté la clé. Vérifiez ou reconnectez la clé, puis relancez la tâche.',
 
     // Batching health
     'batching_unavailable' => 'Le traitement en arrière-plan est indisponible, le travail ne démarrera donc pas tout seul.',

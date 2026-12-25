@@ -98,6 +98,22 @@ return [
     'key_clear' => '削除',
     'key_saved' => 'キーを保存し、検証しました。',
     'key_cleared' => 'キーを削除しました。',
+    'key_manage' => 'キーを管理',
+    'key_panel_title' => 'API キー',
+    'key_close' => '閉じる',
+    'key_reconnect' => 'ai.artur.work に再接続',
+    'key_remove_confirm' => 'このサイトからあなたのキーを削除しますか？サイト全体のキーがない場合、実行中のジョブは停止します。'
+        . 'キー自体は、ai.artur.work のプロフィールで削除するまで有効です。',
+    'key_remove_site_confirm' => 'サイト全体のキーを削除しますか？自分のキーを持たないユーザーは全員利用できなくなり、実行中のジョブも停止します。'
+        . 'キー自体は、ai.artur.work のプロフィールで削除するまで有効です。',
+    'key_one_per_site' => 'ai.artur.work のアカウントで接続できるキーは、サイトごとに 1 つです。再度接続すると以前のキーは置き換えられます。'
+        . 'ご自分のキーとサイト全体のキーを同じアカウントで接続しないでください。',
+    'key_rejected_own' => 'ai.artur.work があなたのキーを受け付けなくなりました。ai.artur.work 側で削除されたか、置き換えられた可能性があります。再接続して新しいキーを取得してください。',
+    'key_rejected_site' => 'ai.artur.work がサイト全体のキーを受け付けなくなりました。ai.artur.work 側で削除されたか、置き換えられた可能性があります。再接続して新しいキーを取得してください。',
+    'key_rejected_ask' => 'ai.artur.work がサイト全体のキーを受け付けなくなりました。管理者に再接続を依頼するか、ご自分のキーを接続してください。',
+    'key_rejected_config' => 'ai.artur.work が、設定ファイルで指定されたサイト全体のキーを受け付けなくなりました。設定ファイルでキーを置き換えるか、ご自分のキーを接続してください。',
+    'key_models_limited' => '一部のモデルのみ表示しています。このキーは「接続」で作成されたものではなく、ai.artur.work の多くのモデルは接続済みのプラグインにのみ提供されます。',
+    'error_key_rejected_step' => 'ai.artur.work がキーを受け付けませんでした。キーを確認するか再接続してから、ジョブをもう一度実行してください。',
 
     // Batching health
     'batching_unavailable' => 'バックグラウンド処理が利用できないため、作業は自動では実行されません。',

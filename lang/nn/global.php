@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Fjern',
     'key_saved' => 'Nøkkelen er lagra og stadfesta.',
     'key_cleared' => 'Nøkkelen er fjerna.',
+    'key_manage' => 'Administrer nøkkel',
+    'key_panel_title' => 'API-nøkkel',
+    'key_close' => 'Lukk',
+    'key_reconnect' => 'Kopla til ai.artur.work på nytt',
+    'key_remove_confirm' => 'Vil du fjerne nøkkelen din frå denne nettstaden? Jobbar som framleis køyrer, stoppar om det ikkje finst ein nøkkel for heile nettstaden. '
+        . 'Sjølve nøkkelen er gyldig til du slettar han i profilen din hos ai.artur.work.',
+    'key_remove_site_confirm' => 'Vil du fjerne nøkkelen for heile nettstaden? Alle utan eigen nøkkel mistar tilgangen, og jobbane deira som køyrer, stoppar. '
+        . 'Sjølve nøkkelen er gyldig til du slettar han i profilen din hos ai.artur.work.',
+    'key_one_per_site' => 'Ein konto hos ai.artur.work har éin tilkopla nøkkel per nettstad: Når du koplar til på nytt, blir den førre erstatta. '
+        . 'Ikkje kopla til din eigen nøkkel og nøkkelen for heile nettstaden med same konto.',
+    'key_rejected_own' => 'ai.artur.work godtek ikkje lenger nøkkelen din. Han er truleg sletta eller bytt ut der. Kopla til på nytt for å få ein ny.',
+    'key_rejected_site' => 'ai.artur.work godtek ikkje lenger nøkkelen for heile nettstaden. Han er truleg sletta eller bytt ut der. Kopla til på nytt for å få ein ny.',
+    'key_rejected_ask' => 'ai.artur.work godtek ikkje lenger nøkkelen for heile nettstaden. Be ein administrator kopla han til på nytt, eller kopla til din eigen nøkkel.',
+    'key_rejected_config' => 'ai.artur.work godtek ikkje lenger nøkkelen for heile nettstaden som er sett i konfigurasjonen. Byt han ut der, eller kopla til din eigen nøkkel.',
+    'key_models_limited' => 'Berre nokre modellar er viste: Denne nøkkelen vart ikkje laga med Kopla til, og ai.artur.work tilbyr mange modellar berre til tilkopla programtillegg.',
+    'error_key_rejected_step' => 'ai.artur.work godtok ikkje nøkkelen. Kontroller nøkkelen eller kopla han til på nytt, og køyr så jobben på nytt.',
 
     // Batching health
     'batching_unavailable' => 'Bakgrunnshandsaming er utilgjengeleg, så arbeidet startar ikkje av seg sjølv.',

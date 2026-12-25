@@ -140,15 +140,26 @@ final class Actor
     public function keyState(): array
     {
         $source = ApiKeys::sourceFor($this->userId);
+        $unreadable = ApiKeys::unreadable($this->userId);
+        $fromConfig = ApiKeys::siteKeyIsFromConfig();
+        $own = ApiKeys::userKey($this->userId);
+        // Only administrators can act on the stored site key, so only they are shown it.
+        $site = $this->isAdministrator && !$fromConfig ? ApiKeys::siteKey() : null;
 
         return [
             'source' => $source,
+            // Changes with the key in use; a mask cannot tell, and most managers get none for the site key.
+            'identity' => (string) $this->client()?->cacheTag(),
             'configured' => $source !== ApiKeys::SOURCE_NONE,
-            'own_key_masked' => ApiKeys::mask(ApiKeys::userKey($this->userId)),
+            'own_key_masked' => ApiKeys::mask($own),
             'site_key_available' => ApiKeys::siteKey() !== null,
-            'site_key_from_config' => ApiKeys::siteKeyIsFromConfig(),
+            'site_key_from_config' => $fromConfig,
+            'site_key_masked' => ApiKeys::mask($site),
+            // What can be removed here: an unreadable key is still a row to delete.
+            'own_key_removable' => $own !== null || $unreadable['own'],
+            'site_key_removable' => $site !== null || ($this->isAdministrator && $unreadable['site']),
             // A key is saved but this server cannot read it (the encryption secret changed).
-            'unreadable' => ApiKeys::unreadable($this->userId),
+            'unreadable' => $unreadable,
         ];
     }
 }

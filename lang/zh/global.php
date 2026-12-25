@@ -98,6 +98,22 @@ return [
     'key_clear' => '移除',
     'key_saved' => '密钥已保存并通过验证。',
     'key_cleared' => '密钥已移除。',
+    'key_manage' => '管理密钥',
+    'key_panel_title' => 'API 密钥',
+    'key_close' => '关闭',
+    'key_reconnect' => '重新连接 ai.artur.work',
+    'key_remove_confirm' => '要从本站移除您的密钥吗？如果没有站点密钥，仍在运行的任务将会停止。'
+        . '密钥本身仍然有效，直到您在 ai.artur.work 个人资料中将其删除。',
+    'key_remove_site_confirm' => '要移除站点密钥吗？所有没有自己密钥的用户都将失去访问权限，他们正在运行的任务也会停止。'
+        . '密钥本身仍然有效，直到您在 ai.artur.work 个人资料中将其删除。',
+    'key_one_per_site' => '一个 ai.artur.work 账户在每个站点只有一个已连接的密钥：再次连接会替换之前的密钥。'
+        . '请勿使用同一账户同时连接您自己的密钥和站点密钥。',
+    'key_rejected_own' => 'ai.artur.work 不再接受您的密钥。它可能已在那里被删除或替换。请重新连接以获取新密钥。',
+    'key_rejected_site' => 'ai.artur.work 不再接受站点密钥。它可能已在那里被删除或替换。请重新连接以获取新密钥。',
+    'key_rejected_ask' => 'ai.artur.work 不再接受站点密钥。请让管理员重新连接，或连接您自己的密钥。',
+    'key_rejected_config' => 'ai.artur.work 不再接受配置文件中设置的站点密钥。请在配置文件中替换它，或连接您自己的密钥。',
+    'key_models_limited' => '仅列出部分模型：此密钥不是通过“连接”创建的，而 ai.artur.work 的许多模型仅提供给已连接的插件。',
+    'error_key_rejected_step' => 'ai.artur.work 未接受该密钥。请检查或重新连接密钥，然后重新运行任务。',
 
     // Batching health
     'batching_unavailable' => '后台处理不可用，因此任务不会自行运行。',

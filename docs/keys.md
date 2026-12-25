@@ -10,6 +10,26 @@ Pasting a key by hand still works.
 
 [![The key panel](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/02-key-panel.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aIMage/02-key-panel.mp4)
 
+## Removing and reconnecting
+
+**Manage key** at the top of the page opens the key panel at any time.
+
+- **Remove** deletes the key saved here: a manager their own, an administrator also the
+  site-wide one. A manager without a key of their own falls back to the site-wide key, and
+  tasks still running stop if there is none. The key itself stays valid on ai.artur.work until
+  it is deleted in the profile there. A key set with `AIMAGE_API_KEY` is removed where it is set.
+- **Reconnect** appears when ai.artur.work refuses the key in use, because it was deleted,
+  rotated or restricted there. The page asks on load and whenever its window gets the focus
+  back. Reconnecting creates a new key and replaces the saved one.
+
+**Only a few models in the lists?** Many vendors allow their models in our own plugins but not over
+a general API, so ai.artur.work offers a key made by hand in the profile fewer models than a key
+from Connect. The page says so under the model lists; connect the site to get the rest.
+
+An ai.artur.work account has one connected key per site, and connecting again deletes the
+previous one there. Connecting both a personal and the site-wide key with the same account
+therefore leaves only the last one working.
+
 Three tiers, in order:
 
 1. **The manager's own key** — set on the page, stored encrypted in `user_settings`.

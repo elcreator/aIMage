@@ -31,11 +31,15 @@ class SettingsController extends Controller
         ));
     }
 
-    /** The balance behind the key, for the header and the "top up" prompt. `account` is null when it cannot be read. */
+    /** The balance behind the key, and whether the gateway still accepts that key. See Services\Account::state(). */
     public function account(): JsonResponse
     {
-        return $this->respond(fn () => ['account' => (new Account($this->actor()))->summary(),
-            'top_up_url' => Account::fallbackTopUpUrl()]);
+        return $this->respond(function () {
+            // Read before asking: the answer is about this key, whatever is saved meanwhile.
+            $key = $this->keyState();
+
+            return (new Account($this->actor()))->state() + ['key' => $key, 'top_up_url' => Account::fallbackTopUpUrl()];
+        });
     }
 
     /** Send the browser to the gateway's consent page. `scope=site` connects the site-wide key. */

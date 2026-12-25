@@ -44,6 +44,12 @@ class Client
         ]);
     }
 
+    /** Tells one key's cached answers from another's without revealing the key. */
+    public function cacheTag(): string
+    {
+        return substr(hash('sha256', 'aimage-catalogue|' . $this->baseUrl . '|' . $this->apiKey), 0, 16);
+    }
+
     // ------------------------------------------------------------------
     // Catalogue
     // ------------------------------------------------------------------

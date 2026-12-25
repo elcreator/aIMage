@@ -98,6 +98,22 @@ return [
     'key_clear' => 'Rimuovi',
     'key_saved' => 'Chiave salvata e verificata.',
     'key_cleared' => 'Chiave rimossa.',
+    'key_manage' => 'Gestisci chiave',
+    'key_panel_title' => 'Chiave API',
+    'key_close' => 'Chiudi',
+    'key_reconnect' => 'Riconnetti a ai.artur.work',
+    'key_remove_confirm' => 'Rimuovere la tua chiave da questo sito? I lavori ancora in corso si fermeranno, a meno che non ci sia una chiave del sito. '
+        . 'La chiave in sé resta valida finché non la elimini nel tuo profilo ai.artur.work.',
+    'key_remove_site_confirm' => 'Rimuovere la chiave del sito? Chi non ha una chiave propria perderà l’accesso e i suoi lavori in corso si fermeranno. '
+        . 'La chiave in sé resta valida finché non la elimini nel tuo profilo ai.artur.work.',
+    'key_one_per_site' => 'Un account ai.artur.work ha una sola chiave connessa per sito: una nuova connessione sostituisce la precedente. '
+        . 'Non connettere la tua chiave e la chiave del sito con lo stesso account.',
+    'key_rejected_own' => 'ai.artur.work non accetta più la tua chiave. Probabilmente è stata eliminata o sostituita lì. Riconnettiti per ottenerne una nuova.',
+    'key_rejected_site' => 'ai.artur.work non accetta più la chiave del sito. Probabilmente è stata eliminata o sostituita lì. Riconnettiti per ottenerne una nuova.',
+    'key_rejected_ask' => 'ai.artur.work non accetta più la chiave del sito. Chiedi a un amministratore di riconnetterla oppure connetti la tua chiave.',
+    'key_rejected_config' => 'ai.artur.work non accetta più la chiave del sito impostata nella configurazione. Sostituiscila lì oppure connetti la tua chiave.',
+    'key_models_limited' => 'Sono elencati solo alcuni modelli: questa chiave non è stata creata con Connetti e ai.artur.work offre molti modelli solo ai plugin connessi.',
+    'error_key_rejected_step' => 'ai.artur.work non ha accettato la chiave. Controlla o riconnetti la chiave, poi esegui di nuovo il lavoro.',
 
     // Batching health
     'batching_unavailable' => 'L’elaborazione in background non è disponibile, quindi il lavoro non partirà da solo.',

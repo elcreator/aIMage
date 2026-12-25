@@ -201,7 +201,8 @@ src/
   Services/Actor.php           the manager acted for: permission, key, ImageScope, job ownership
   Services/Catalog.php         models, estimates, files
   Services/Jobs.php            create / show / reply / approve / models / cancel, and the job shape
-  Services/Keys.php            saving a verified key
+  Services/Keys.php            saving a verified key, removing one
+  Services/Account.php         balance, and whether the gateway still accepts the key
   Services/Editor.php          the hand editor (Painterro): open/save through ImageScope, no key needed
   Services/WorkbenchException  one refusal shape: error code, translated message, HTTP status
   Http/Controllers/*           thin: request -> service call -> JSON (Controller::respond)
@@ -250,7 +251,7 @@ Invariants to keep:
 
 ## Running the tests
 
-**197 tests, all passing** (2026-09-27, against an Evolution CMS 3.5 core). They are database-backed: a real SQLite schema
+**280 tests, all passing** (2026-12-25, against an Evolution CMS 3.5 core). They are database-backed: a real SQLite schema
 built by running this package's own migration, with the CMS tables it reads declared
 alongside.
 
@@ -287,7 +288,7 @@ no network at all.
 
 ## Build status
 
-**Feature-complete and tested.** 38 source files plus an 8-file suite (197 tests).
+**Feature-complete and tested.** 38 source files plus the suite (280 tests).
 `tests/Unit/GatewayAssetsTest.php` covers the gateway contract added on 2026-09-27: options,
 privacy flags, idempotency keys across a crash and a retry, provenance on the step, the
 file-based upscale, key verification through `/account`, and Connect (RFC 7636 vector,
@@ -324,6 +325,12 @@ Remaining honest gaps:
   client is written to the OpenAPI spec and exercised only against mocks.
 - **The HTTP controllers are untested.** They need a booted manager session, which is
   integration territory rather than unit.
+- **The model list belongs to the key.** `GET /models` returns only what that key may use: a key from
+  Connect (`key.app` = `aimage`) gets the vendors open to plugins, any other key only those open to
+  API resale. Hence one catalogue cache file per key (`Client::cacheTag()`), never one per gateway.
+- **One connected key per account and site.** The gateway deletes the earlier key of the same
+  user, app and site when Connect runs again, whichever scope it was saved under here. Reconnect
+  therefore targets the scope that failed (`reconnectUrl()`), never always `user`.
 - **Connect needs the site's own host.** The gateway requires `redirect_uri` on the same host as
   `site` (`site_url`), https unless it is localhost. A manager opening the module under another
   host name than `site_url` gets the gateway's explanation instead of a key.
