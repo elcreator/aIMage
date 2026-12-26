@@ -81,7 +81,7 @@ class Planner
             // A transient failure leaves the job planning so the next slice
             // retries; anything else is the manager's to resolve.
             if ($e->retryable) {
-                return ['status' => Job::STATUS_PLANNING, 'message' => 'The gateway is busy; will retry.'];
+                return $this->retryOrAsk($job, $e);
             }
 
             return $this->stop(
@@ -94,6 +94,7 @@ class Planner
 
         $reply = Dialect::decodeReply($raw);
 
+        $job->setPlannerFailures(0);
         $job->forceFill(['planner_turns' => (int) $job->planner_turns + 1])->save();
 
         Message::record((int) $job->getKey(), Message::ROLE_ASSISTANT, [
@@ -106,6 +107,34 @@ class Planner
         }
 
         return $this->runToolCalls($job, $tools, $reply['tool_calls']);
+    }
+
+    /**
+     * One more try next slice, up to `max_attempts` in a row, then ask the manager.
+     *
+     * "Transient" is only the gateway's guess: a model nobody serves answers 503 for days, and
+     * without a limit the job would ask again every minute for as long. It stops waiting for
+     * input rather than failed, so another text model and a reply carry the same job on.
+     */
+    private function retryOrAsk(Job $job, GatewayException $e): array
+    {
+        $failures = $job->plannerFailures() + 1;
+        $job->setPlannerFailures($failures);
+
+        if ($failures < (int) Config::limit('max_attempts', 4)) {
+            $job->save();
+
+            return ['status' => Job::STATUS_PLANNING, 'message' => 'The gateway is busy; will retry.'];
+        }
+
+        // The advice comes first: the column holds 255 characters and a gateway message can be long.
+        return $this->stop(
+            $job,
+            Job::STATUS_AWAITING_INPUT,
+            'PLANNER_UNAVAILABLE',
+            'The text model did not answer after ' . $failures . ' attempts. Choose another text model, or try '
+            . 'later, and send a message to continue. ' . $e->getMessage()
+        );
     }
 
     /**

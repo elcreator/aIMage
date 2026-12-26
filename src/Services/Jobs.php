@@ -161,6 +161,7 @@ final class Jobs
         // An answered question resets the turn budget: the manager has just
         // supplied information, so the planner deserves room to use it rather
         // than inheriting the exhaustion that made it ask.
+        $job->setPlannerFailures(0);
         $job->forceFill([
             'status' => Job::STATUS_PLANNING,
             'planner_turns' => 0,
@@ -267,6 +268,9 @@ final class Jobs
         }
 
         if ($changes !== []) {
+            if (isset($changes['text_model'])) {
+                $job->setPlannerFailures(0);
+            }
             $job->forceFill($changes + ['updated_at' => now()])->save();
 
             if (isset($changes['image_model'])) {

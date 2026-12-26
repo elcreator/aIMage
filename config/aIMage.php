@@ -111,7 +111,7 @@ return [
         'max_images_per_job' => 200,
         /** Hard ceiling on steps one job may hold. */
         'max_steps_per_job' => 400,
-        /** A step is retried this many times before it is marked failed. */
+        /** Tries of a step before it is marked failed, and of a planner call before the job asks the manager. */
         'max_attempts' => 4,
         /** Planner turns one job may spend before it must either act or ask. */
         'max_planner_turns' => 12,

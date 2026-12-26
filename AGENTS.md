@@ -67,6 +67,8 @@ Every image request also carries:
   worker that dies between the call and recording the answer sends the same key again and gets
   the stored answer (or the same async task) - no second image, no second charge. `requeue()`
   after a transient failure moves to a new round; `idempotency_in_progress` (409) keeps it.
+- A **planner call** has the same limit: after `max_attempts` transient failures in a row the job waits for input with
+  `PLANNER_UNAVAILABLE` (a model nobody serves answers 503 for days). The count is `result_json.planner_failures`.
 
 A finished result also carries `provenance` (run id, vendor model, input hashes, options, C2PA),
 stored in the step's `result_json` next to the files it produced.

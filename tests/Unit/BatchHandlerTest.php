@@ -495,3 +495,68 @@ test('a planner that spends its first turn looking does not have the job failed 
         ->and($job->fresh()->error_code)->toBe('')
         ->and(SystemCliTask::query()->where('target', $job->uuid)->where('status', 'queued')->count())->toBe(1);
 });
+
+/** The answer for a community model with no computer serving it. */
+function aimageUnavailable(): \GuzzleHttp\Psr7\Response
+{
+    return new \GuzzleHttp\Psr7\Response(503, [], json_encode([
+        'error' => ['message' => 'No community machine is serving this model.', 'code' => 'mesh_unavailable'],
+    ]));
+}
+
+test('a text model that never answers stops the job after max_attempts and asks the manager', function () {
+    aimageUser(7, 1);
+    aimageSetFileRoot('assets');
+    $job = aimageJob(['user_id' => 7]);
+    Message::record((int) $job->getKey(), Message::ROLE_USER, ['text' => 'r']);
+
+    $queued = fn () => SystemCliTask::query()->where('target', $job->uuid)->where('status', 'queued')->count();
+    $slice = function (array $responses) use ($job) {
+        aimageSlice($job->fresh(), $responses);
+        // The worker closes a task once its handler returns.
+        SystemCliTask::query()->where('status', 'running')->update(['status' => 'succeeded']);
+    };
+
+    for ($i = 1; $i <= 3; $i++) {
+        // The model list is asked for once and cached.
+        $slice([...($i === 1 ? [new \GuzzleHttp\Psr7\Response(200, [], aimageModelsJson())] : []), aimageUnavailable()]);
+        expect($job->fresh()->status)->toBe(Job::STATUS_PLANNING)
+            ->and($job->fresh()->plannerFailures())->toBe($i)
+            ->and($queued())->toBe(1);
+    }
+
+    $slice([aimageUnavailable()]);
+    $job = $job->fresh();
+    expect($job->status)->toBe(Job::STATUS_AWAITING_INPUT)
+        ->and($job->error_code)->toBe('PLANNER_UNAVAILABLE')
+        ->and($job->message)->toContain('another text model')->toContain('No community machine')
+        ->and($job->finished_at)->toBeNull()
+        ->and($queued())->toBe(0);
+});
+
+test('an answer in between starts the count of failed planner calls again', function () {
+    aimageUser(7, 1);
+    aimageSetFileRoot('assets');
+    $job = aimageJob(['user_id' => 7, 'image_model' => 'flux1-schnell']);
+    $job->setPlannerFailures(3);
+    $job->save();
+    Message::record((int) $job->getKey(), Message::ROLE_USER, ['text' => 'Generate one image of a lake']);
+
+    aimageSlice($job, [new \GuzzleHttp\Psr7\Response(200, [], aimageModelsJson()), aimagePlanReply()]);
+
+    expect($job->fresh()->status)->toBe(Job::STATUS_RUNNING)
+        ->and($job->fresh()->plannerFailures())->toBe(0);
+});
+
+test('resetting the planner count keeps the rest of the job result', function () {
+    $job = aimageJob(['user_id' => 7]);
+    $job->result_json = ['deliveries' => ['kept']];
+    $job->setPlannerFailures(4);
+    $job->save();
+    expect($job->fresh()->plannerFailures())->toBe(4);
+
+    $job->setPlannerFailures(0);
+    $job->save();
+    expect($job->fresh()->plannerFailures())->toBe(0)
+        ->and($job->fresh()->result_json)->toBe(['deliveries' => ['kept']]);
+});

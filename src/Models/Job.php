@@ -129,6 +129,23 @@ class Job extends Model
         return !$this->isTerminal() && !$this->isWaitingOnHuman();
     }
 
+    /** Planner calls that failed in a row; kept in `result_json`, so no column is needed. */
+    public function plannerFailures(): int
+    {
+        return (int) ($this->result_json['planner_failures'] ?? 0);
+    }
+
+    /** Set, not saved: the caller saves it with the change it belongs to. */
+    public function setPlannerFailures(int $failures): void
+    {
+        $result = (array) ($this->result_json ?? []);
+        unset($result['planner_failures']);
+        if ($failures > 0) {
+            $result['planner_failures'] = $failures;
+        }
+        $this->result_json = $result !== [] ? $result : null;
+    }
+
     /** The controls a step inherits when the plan does not name its own. */
     public function controls(): array
     {

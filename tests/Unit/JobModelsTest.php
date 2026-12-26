@@ -421,3 +421,24 @@ test('a task carries its own models, not the page defaults', function () {
     expect([$a->fresh()->text_model, $a->fresh()->image_model])->toBe(['claude-sonnet-5', 'gpt-image-1'])
         ->and([$b->fresh()->text_model, $b->fresh()->image_model])->toBe(['gpt-5', 'flux1-schnell']);
 });
+
+test('another text model, and a reply, give the planner its attempts back', function () {
+    aimageUser(7, 1);
+    ApiKeys::setUserKey(7, 'test-key');
+    (new ModelCatalog(aimageClient()))->snapshot();
+    $job = aimageJob(['status' => Job::STATUS_AWAITING_INPUT]);
+    $jobs = new Jobs(new Actor(7, true, true));
+    $exhaust = function () use ($job) {
+        $job->refresh()->setPlannerFailures(4);
+        $job->save();
+    };
+
+    $exhaust();
+    $jobs->setModels($job->uuid, ['text_model' => 'claude-haiku-4.5']);
+    expect($job->fresh()->plannerFailures())->toBe(0);
+
+    $exhaust();
+    $jobs->reply($job->uuid, 'try again');
+    expect($job->fresh()->plannerFailures())->toBe(0)
+        ->and($job->fresh()->status)->toBe(Job::STATUS_PLANNING);
+});
