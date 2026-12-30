@@ -16,6 +16,8 @@ A manager without that permission does not see the tools.
 | `aimage.job.models` | switch models for future work on an existing job |
 | `aimage.job.cancel` | stop remaining work on a job and keep saved images |
 
+**Spending.** `aimage.job.create`, `.reply`, `.approve` and `.models` can start or change paid work. With an eMCP that has `SpendsMoney`, such a call also needs `security.enable_spend_tools` (**Allow tools that spend money**, off by default) and the `mcp:spend` scope, which no older token has: turn it on and issue a new token. An older eMCP asks for the other scopes only.
+
 To change models, select IDs from the text or image group in `aimage.models`.
 Send only the field or fields you want to change. A running job can switch
 models for future work. The image model must support all queued image actions.

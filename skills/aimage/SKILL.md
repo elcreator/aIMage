@@ -39,9 +39,15 @@ or for document and element changes (use the `evolution-cms-mcp` skill).
 - Listing tools requires `mcp:read` and calling tools requires `mcp:call`.
   Creating, replying to, approving, switching models or cancelling a job also
   requires `mcp:write` and write tools enabled in **Tools → MCP settings**.
+- All of these but cancelling can cost money. With an eMCP that has spend control each also
+  needs **Allow tools that spend money** in **Tools → MCP settings** and the `mcp:spend` scope.
 - The manager or the site has an ai.artur.work key (connect it on the aIMage page).
 - The Laravel scheduler runs (`* * * * * php artisan schedule:run`); without it
   jobs stay queued.
+- When only `evo.tools.*` are listed, the connection is compact (`/mcp/compact`): the tools
+  named here are operations. `evo.tools.search` with `{"package": "aimage", "detail": "names"}` lists
+  them, with `{"names": ["<operation>"]}` it gives the schema; call each through the `gateway` it
+  names, with the arguments shown here.
 
 ## Instructions
 
@@ -152,6 +158,7 @@ eMCP write tool, then clear the cache:
 | Symptom | Cause | Fix |
 |---|---|---|
 | No `aimage.*` tools in `tools/list` | aIMage not installed, `aimage` permission missing, or `AIMAGE_MCP=false` | Install the package, grant the permission, or enable MCP in aIMage settings |
+| HTTP `403` naming `mcp:spend`, or a paid tool is not listed | Spend tools are off, or the token was issued without `mcp:spend` (no other scope includes it) | Ask the owner to turn on **Allow tools that spend money** and issue a token with `mcp:spend` |
 | HTTP `403` `tool_denied` / `scope_denied` on `job.create` | Write tools disabled or token without `mcp:write` | Enable write tools in MCP settings; recreate the token with `mcp:write` |
 | Job is `planning` or `running` without progress | Scheduler or task worker may be stopped | Check the worker and the `schedule:run` cron |
 | `awaiting_approval` or `awaiting_input` | Approval or an answer is required | Read `aimage.job.show` and follow the matching step above |
