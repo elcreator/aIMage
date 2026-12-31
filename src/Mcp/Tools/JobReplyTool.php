@@ -4,6 +4,7 @@ namespace Elcreator\aIMage\Mcp\Tools;
 
 use Elcreator\aIMage\Mcp\WorkbenchTool;
 use Elcreator\aIMage\Services\Actor;
+use EvolutionCMS\eMCP\Contracts\SpendsMoney;
 use EvolutionCMS\eMCP\Contracts\WritesSite;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
@@ -12,7 +13,7 @@ use Laravel\Mcp\Server\Attributes\Name;
 
 #[Name('aimage.job.reply')]
 #[Description('Answer the planner\'s question or refine the instruction of a job that is waiting on you.')]
-class JobReplyTool extends WorkbenchTool implements WritesSite
+class JobReplyTool extends WorkbenchTool implements WritesSite, SpendsMoney
 {
     protected function run(Actor $actor, Request $request): array
     {

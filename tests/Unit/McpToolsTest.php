@@ -38,6 +38,20 @@ it('marks a tool either as a write or as read-only', function () {
     }
 });
 
+it('marks the tools that can cost money, and loads them on an eMCP without that marker', function () {
+    // A reply starts a paid planner turn, and another model changes the price of the steps that wait.
+    foreach (aimageMcpSources() as $class => $code) {
+        $spends = in_array($class, ['JobCreateTool', 'JobApproveTool', 'JobReplyTool', 'JobModelsTool'], true);
+
+        expect(str_contains($code, 'implements WritesSite, SpendsMoney') && str_contains($code, 'use EvolutionCMS\eMCP\Contracts\SpendsMoney;'))->toBe($spends, $class);
+    }
+
+    $provider = (string) file_get_contents(dirname(__DIR__, 2) . '/src/aIMageServiceProvider.php');
+    expect(strpos($provider, "class_alias(Mcp\Compat\SpendsMoney::class, 'EvolutionCMS\eMCP\Contracts\SpendsMoney')"))
+        ->toBeLessThan(strpos($provider, 'register(new Mcp\ToolProvider())'))
+        ->and(interface_exists(Elcreator\aIMage\Mcp\Compat\SpendsMoney::class))->toBeTrue();
+});
+
 it('hides the tools from managers without the aimage permission', function () {
     $base = (string) file_get_contents(dirname(__DIR__, 2) . '/src/Mcp/WorkbenchTool.php');
 

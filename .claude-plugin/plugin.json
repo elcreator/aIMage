@@ -1,7 +1,7 @@
 {
   "name": "aimage",
   "displayName": "aIMage for Evolution CMS",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage aIMage jobs on Evolution CMS through eMCP. Estimate costs, generate, edit, analyze and upscale images, and manage work in progress.",
   "author": {
     "name": "Artur Kyryliuk",

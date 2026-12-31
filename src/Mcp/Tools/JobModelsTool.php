@@ -4,6 +4,7 @@ namespace Elcreator\aIMage\Mcp\Tools;
 
 use Elcreator\aIMage\Mcp\WorkbenchTool;
 use Elcreator\aIMage\Services\Actor;
+use EvolutionCMS\eMCP\Contracts\SpendsMoney;
 use EvolutionCMS\eMCP\Contracts\WritesSite;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
@@ -18,7 +19,7 @@ use Laravel\Mcp\Server\Attributes\Name;
     . 'The text choice applies to future planner turns. The image choice must support the queued image actions and updates those steps. '
     . 'In-flight and completed steps keep their model, as do upscale and describe steps. Returns the updated job.'
 )]
-class JobModelsTool extends WorkbenchTool implements WritesSite
+class JobModelsTool extends WorkbenchTool implements WritesSite, SpendsMoney
 {
     protected function run(Actor $actor, Request $request): array
     {

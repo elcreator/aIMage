@@ -5,6 +5,7 @@ namespace Elcreator\aIMage\Mcp\Tools;
 use Elcreator\aIMage\Mcp\WorkbenchTool;
 use Elcreator\aIMage\Services\Actor;
 use Elcreator\aIMage\Services\Jobs;
+use EvolutionCMS\eMCP\Contracts\SpendsMoney;
 use EvolutionCMS\eMCP\Contracts\WritesSite;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
@@ -13,7 +14,7 @@ use Laravel\Mcp\Server\Attributes\Name;
 
 #[Name('aimage.job.create')]
 #[Description('Start an AIMage job from a plain-language instruction: generate, edit, vary or upscale one or many images. A text model plans the work (enhancing prompts, asking questions when ambiguous, estimating cost); a background worker executes it. Poll with aimage.job.show; answer questions with aimage.job.reply; confirm costly plans with aimage.job.approve. Images on the person\'s own computer are fetched into the site first with amount.fetch (see amount.computers); results can also be sent to any aMount mount, a computer included, with deliver_to.')]
-class JobCreateTool extends WorkbenchTool implements WritesSite
+class JobCreateTool extends WorkbenchTool implements WritesSite, SpendsMoney
 {
     protected function run(Actor $actor, Request $request): array
     {
